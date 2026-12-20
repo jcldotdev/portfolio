@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@theme {
+  --color-background: light-dark(#F5F5F5, #000000);
+  --color-surface: light-dark(#FFFFFF, #0D0D0D);
+  --color-line: light-dark(#D4D4D8, #242424);
+  --color-foreground: light-dark(#18181B, #F5F5F5);
+  --color-subtitle: light-dark(#3F3F46, #D4D4D4);
+  --color-muted: light-dark(#52525B, #A3A3A3);
+
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.35;
+  --text-title: clamp(2rem, 4vw, 3rem);
+  --text-title--line-height: 1.15;
+
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 3vw, 2rem);
+  --spacing-section: clamp(2.5rem, 7vw, 5rem);
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --container-content: 80rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans text-body;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+}

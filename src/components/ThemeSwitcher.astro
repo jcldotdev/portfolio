@@ -1,0 +1,52 @@
+<label class="inline-flex flex-wrap items-center gap-2 text-sm font-semibold">
+  Apariencia
+  <select
+    data-theme-switcher
+    class="min-h-11 rounded-control border border-muted bg-surface px-3 text-foreground"
+    disabled
+  >
+    <option value="light">Claro</option>
+    <option value="dark">Oscuro</option>
+    <option value="system" selected>Sistema</option>
+  </select>
+</label>
+
+<script>
+  import { themeStorageKey } from '../utils/theme';
+
+  const root = document.documentElement;
+  const switches = document.querySelectorAll<HTMLSelectElement>('[data-theme-switcher]');
+
+  function syncSwitches() {
+    for (const select of switches) {
+      select.value = root.dataset.theme ?? 'system';
+    }
+  }
+
+  syncSwitches();
+
+  for (const select of switches) {
+    select.disabled = false;
+    select.addEventListener('change', () => {
+      const theme = select.value;
+
+      if (theme === 'light' || theme === 'dark') {
+        root.dataset.theme = theme;
+      } else {
+        delete root.dataset.theme;
+      }
+
+      syncSwitches();
+
+      try {
+        if (root.dataset.theme) {
+          localStorage.setItem(themeStorageKey, root.dataset.theme);
+        } else {
+          localStorage.removeItem(themeStorageKey);
+        }
+      } catch {
+        // La elección sigue activa en la página aunque no se pueda guardar.
+      }
+    });
+  }
+</script>

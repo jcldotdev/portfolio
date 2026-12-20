@@ -1,0 +1,64 @@
+---
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Muestra del sistema de diseño">
+  <meta slot="head" name="robots" content="noindex" />
+
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-4 px-gutter py-4">
+      <a class="text-sm font-semibold underline underline-offset-4" href={import.meta.env.BASE_URL}>
+        Volver al inicio
+      </a>
+      <ThemeSwitcher />
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-content px-gutter py-section">
+    <h1 class="text-title font-bold tracking-tight">Sistema de diseño</h1>
+    <p class="mt-3 text-heading text-subtitle">Muestra temporal de tipografía, superficies y controles.</p>
+    <p class="mt-4 max-w-prose text-muted">
+      Cambia la apariencia desde el selector y recorre los controles con el teclado para comprobar el foco.
+    </p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <section class="rounded-panel border border-line bg-surface p-6">
+        <h2 class="text-heading font-bold">Superficie y borde</h2>
+        <p class="mt-2 text-muted">
+          Este texto secundario debe conservar su legibilidad sobre la tarjeta en ambos temas.
+        </p>
+        <p class="mt-4 font-mono text-sm">color-scheme: light dark</p>
+      </section>
+
+      <section class="rounded-panel border border-line bg-surface p-6">
+        <h2 class="text-heading font-bold">Controles</h2>
+        <p class="mt-2 text-muted">Abre una nota para comprobar el botón y el foco al cerrar.</p>
+        <button
+          type="button"
+          popovertarget="nota"
+          class="mt-4 min-h-11 cursor-pointer rounded-control bg-foreground px-4 font-semibold text-background"
+        >
+          Abrir nota
+        </button>
+      </section>
+    </div>
+
+    <div
+      id="nota"
+      popover
+      class="m-auto w-sm max-w-[calc(100%-2*var(--spacing-gutter))] rounded-panel border border-muted bg-surface p-6 text-foreground"
+    >
+      <p>Esta nota usa los mismos colores de superficie y texto que el resto de la página.</p>
+      <button
+        type="button"
+        popovertarget="nota"
+        popovertargetaction="hide"
+        class="mt-4 min-h-11 cursor-pointer rounded-control border border-muted px-4 font-semibold"
+        autofocus
+      >
+        Cerrar nota
+      </button>
+    </div>
+  </main>
+</BaseLayout>

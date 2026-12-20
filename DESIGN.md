@@ -36,12 +36,12 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato, las
 
 | Rol | Claro | Oscuro |
 | --- | --- | --- |
-| Fondo | #F5F5F5 | #111113 |
-| Superficie | #FFFFFF | #1C1C1F |
-| Borde | #D4D4D8 | #333338 |
-| Texto principal | #18181B | #F4F4F5 |
-| Subtítulo | #3F3F46 | #A1A1AA |
-| Texto secundario | #52525B | #A1A1AA |
+| Fondo | #F5F5F5 | #000000 |
+| Superficie | #FFFFFF | #0D0D0D |
+| Borde | #D4D4D8 | #242424 |
+| Texto principal | #18181B | #F5F5F5 |
+| Subtítulo | #3F3F46 | #D4D4D4 |
+| Texto secundario | #52525B | #A3A3A3 |
 
 - Centralizar tokens semánticos; evitar colores duplicados o estilos inconsistentes.
 - Claro, oscuro y sistema. Sistema como opción inicial; persistir elecciones explícitas y reaccionar a cambios del sistema cuando esa opción esté activa. Evitar el destello de tema incorrecto.

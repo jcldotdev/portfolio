@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { themeStorageKey } from '../utils/theme';
 
 interface Props {
   title: string;
@@ -13,9 +14,22 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline define:vars={{ themeStorageKey }}>
+      try {
+        const theme = localStorage.getItem(themeStorageKey);
+
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // El navegador puede bloquear el acceso a localStorage.
+      }
+    </script>
     <title>{title}</title>
+    <slot name="head" />
   </head>
-  <body class="bg-zinc-100 text-zinc-900">
+  <body>
     <slot />
   </body>
 </html>

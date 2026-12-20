@@ -1,10 +1,14 @@
 ---
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Portfolio de Javier Cabrera Linares">
-  <main class="mx-auto max-w-3xl px-6 py-16">
-    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Portfolio en desarrollo</h1>
-    <p class="mt-4 text-zinc-600">Página de comprobación de Astro, TypeScript y Tailwind CSS.</p>
+  <header class="mx-auto flex max-w-content justify-end px-gutter py-4">
+    <ThemeSwitcher />
+  </header>
+  <main class="mx-auto max-w-content px-gutter py-section">
+    <h1 class="text-title font-bold tracking-tight">Portfolio en desarrollo</h1>
+    <p class="mt-4 text-muted">Página de comprobación de Astro, TypeScript y Tailwind CSS.</p>
   </main>
 </BaseLayout>
