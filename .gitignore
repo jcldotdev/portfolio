@@ -1,0 +1,27 @@
+# Dependencias, compilación y cachés
+node_modules/
+dist/
+.astro/
+.vite/
+.cache/
+*.tsbuildinfo
+*.log
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+.npmrc
+/.agents/
+/.aws/
+/.codex/
+/.idea/
+/.vscode/
+*.pem
+*.key
+
+# Archivos del sistema y originales académicos
+.DS_Store
+Thumbs.db
+*.zip
+*.7z
