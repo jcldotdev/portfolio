@@ -1,14 +1,123 @@
 ---
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import Timeline from '../components/Timeline.astro';
+import { projects } from '../data/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const profiles = [
+  { name: 'GitHub', url: 'https://github.com/jcldotdev' },
+  // Añadir LinkedIn aquí cuando se confirme el perfil.
+];
 ---
 
 <BaseLayout title="Portfolio de Javier Cabrera Linares">
-  <header class="mx-auto flex max-w-content justify-end px-gutter py-4">
-    <ThemeSwitcher />
-  </header>
-  <main class="mx-auto max-w-content px-gutter py-section">
-    <h1 class="text-title font-bold tracking-tight">Portfolio en desarrollo</h1>
-    <p class="mt-4 text-muted">Página de comprobación de Astro, TypeScript y Tailwind CSS.</p>
-  </main>
+  <div class="mx-auto max-w-content px-gutter">
+    <header
+      id="inicio"
+      class="grid grid-cols-[1fr_auto] items-center gap-y-2 border-b border-line pt-4 pb-2
+        md:grid-cols-[auto_1fr_auto] md:py-5 lg:grid-cols-[1fr_auto_1fr]"
+    >
+      <a href="#inicio" class="justify-self-start text-3xl font-extrabold tracking-tighter" aria-label="Javier Cabrera Linares, inicio">
+        JCL.
+      </a>
+      <nav
+        aria-label="Principal"
+        class="col-span-2 row-start-2 flex flex-wrap items-center justify-between gap-x-3 text-sm font-semibold
+          max-[23rem]:grid max-[23rem]:grid-cols-2
+          md:col-span-1 md:col-start-2 md:row-start-1 md:justify-center md:gap-x-6 lg:gap-x-10"
+      >
+        <a href="#proyectos">Proyectos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="justify-self-end">
+        <ThemeSwitcher />
+      </div>
+    </header>
+
+    <main>
+      <Hero />
+
+      <section id="proyectos">
+        <h2>Proyectos</h2>
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </section>
+
+      <section id="trayectoria">
+        <h2 class="mb-8">Trayectoria</h2>
+        <Timeline />
+      </section>
+
+      <section id="sobre-mi" class="grid gap-6 md:grid-cols-[1fr_2fr]">
+        <h2>Sobre mí</h2>
+        <div class="max-w-prose space-y-5">
+          <p class="text-heading font-semibold">
+            Soy graduado en Economía por la Universidad de Granada y curso segundo de
+            Desarrollo de Aplicaciones Web en la Escuela Arte Granada.
+          </p>
+          <p class="text-subtitle">
+            Antes de empezar en el desarrollo web, trabajé como administrativo en el
+            Centro Residencial de Mayores EntreÁlamos. Allí me ocupé de la facturación,
+            la gestión documental y la atención al cliente.
+          </p>
+          <p class="text-subtitle">
+            Tengo la certificación de inglés Cambridge C1 Advanced y formación en
+            computación en la nube con AWS Academy Cloud Foundations.
+          </p>
+        </div>
+      </section>
+
+      <section id="contacto" class="grid gap-6 md:grid-cols-[1fr_2fr]">
+        <h2>Contacto</h2>
+        <ul class="flex flex-wrap gap-6 self-center">
+          {profiles.map(({ name, url }) => (
+            <li>
+              <a href={url} class="inline-flex min-h-11 items-center gap-2 text-heading font-semibold underline underline-offset-8">
+                {name}
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 16 16 4M4 4h12v12" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-sm">
+      <p class="text-muted">Javier Cabrera Linares</p>
+      <a class="font-semibold" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
 </BaseLayout>
+
+<style>
+  nav a, footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    text-underline-offset: 0.375rem;
+  }
+
+  nav a:hover, footer a:hover {
+    text-decoration: underline;
+  }
+
+  section {
+    padding-block: var(--spacing-section);
+    border-top: 1px solid var(--color-line);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: var(--text-title--line-height);
+    letter-spacing: -0.05em;
+  }
+</style>

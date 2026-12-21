@@ -1,0 +1,47 @@
+---
+import { trajectory } from '../data/trajectory';
+---
+
+<ol class="relative grid gap-6 lg:gap-0">
+  {trajectory.map(({ category, title, organization, description }) => (
+    <li class="relative pl-7 lg:w-1/2 lg:pl-10 lg:odd:pr-10 lg:odd:pl-0 lg:even:ml-auto">
+      <div class="rounded-panel border border-line bg-surface p-6 sm:p-8">
+        <p class="font-mono text-xs tracking-wider text-muted uppercase">{category}</p>
+        <h3 class="mt-3 text-2xl font-bold tracking-tight">{title}</h3>
+        <p class="mt-1 font-semibold text-subtitle">{organization}</p>
+        {description && <p class="mt-3 text-muted">{description}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol::before,
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0.375rem;
+    translate: -50% 0;
+  }
+
+  ol::before {
+    inset-block: 0;
+    width: 1px;
+    background: var(--color-line);
+  }
+
+  li::before {
+    top: 2rem;
+    width: 0.625rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-foreground);
+    outline: 4px solid var(--color-background);
+  }
+
+  @media (width >= 64rem) {
+    ol::before { left: 50%; }
+    li:nth-child(odd)::before { left: 100%; }
+    li:nth-child(even)::before { left: 0; }
+  }
+</style>

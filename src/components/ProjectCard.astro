@@ -1,0 +1,48 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class:list={[
+  'grid overflow-hidden rounded-panel border border-line bg-surface',
+  project.featured ? 'lg:col-span-2 lg:grid-cols-[2fr_3fr]' : 'grid-rows-[auto_1fr]',
+]}>
+  <div class:list={[
+    'preview flex min-h-[min(52vw,21rem)] flex-col items-center justify-center gap-3 border-b border-line text-muted',
+    project.featured
+      ? 'lg:order-last lg:min-h-[min(32vw,25rem)] lg:border-b-0 lg:border-l'
+      : 'lg:min-h-[min(26vw,20rem)]',
+  ]}>
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="3" y="5" width="26" height="22" rx="3" />
+      <circle cx="11" cy="12" r="2" />
+      <path d="M3 23l7-6 5 4 7-9 7 9" />
+    </svg>
+    <span class="font-mono text-xs">Captura pendiente</span>
+  </div>
+  <div class:list={['flex flex-col p-6 sm:p-8', project.featured && 'lg:justify-center xl:p-12']}>
+    <h3 class:list={['font-bold tracking-tight', project.featured ? 'text-4xl' : 'text-2xl']}>
+      {project.title}
+    </h3>
+    <p class="mt-3 max-w-prose text-subtitle">{project.description}</p>
+    <p class:list={['pt-6 font-mono text-xs text-balance text-muted sm:text-sm', !project.featured && 'mt-auto']}>
+      {project.technologies.map((technology) => technology.replaceAll(' ', '\u00a0')).join(' · ')}
+    </p>
+  </div>
+</article>
+
+<style>
+  .preview {
+    background-color: var(--color-background);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--color-line) 45%, transparent) 0 1px,
+      transparent 1px 10px
+    );
+  }
+</style>

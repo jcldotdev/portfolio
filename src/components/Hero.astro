@@ -1,0 +1,120 @@
+---
+// Boceto estático para medir el espacio de la futura escultura.
+const rings = Array.from({ length: 60 }, (_, index) => {
+  const angle = index * 6;
+  const radians = angle * Math.PI / 180;
+  const radius = 72 + 14 * Math.sin(3 * radians);
+  return {
+    angle,
+    radius,
+    twist: 1.5 * angle,
+  };
+});
+---
+
+<div class="py-section text-center">
+  <div class="composition grid items-center">
+    <div class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1">
+      <h1 class="font-bold">
+        Javier <span class="block">Cabrera Linares</span>
+      </h1>
+      <p class="mt-5 text-subtitle">Desarrollo de aplicaciones web</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 280 280" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.55" fill="currentColor" />
+          </pattern>
+          <linearGradient id="shade" x2="0.9" y2="0.5">
+            <stop stop-color="currentColor" stop-opacity="0" />
+            <stop offset="1" stop-color="currentColor" />
+          </linearGradient>
+          <path id="silhouette" d="M37 246a103 77 0 0 1 206 0Z M140 37a55 59 0 1 0 0 118 55 59 0 1 0 0-118Z" />
+        </defs>
+        <use href="#silhouette" fill="url(#dots)" />
+        <use href="#silhouette" fill="url(#shade)" />
+        <path stroke="currentColor" d="M26 10H10v16M254 10h16v16M26 270H10v-16M254 270h16v-16" />
+      </svg>
+      <figcaption>Retrato pendiente</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="-140 -140 280 280" fill="none" stroke="currentColor" aria-hidden="true">
+        {rings.map(({ angle, radius, twist }) => (
+          <ellipse rx="51" ry="25" transform={`rotate(${angle}) translate(${radius} 0) rotate(${twist})`} />
+        ))}
+      </svg>
+      <figcaption>Escultura pendiente</figcaption>
+    </figure>
+  </div>
+
+  <figure class="mt-10 sm:mt-14">
+    <div class="keys mx-auto grid grid-cols-7" aria-hidden="true">
+      {Array.from({ length: 13 }, () => <span class="border border-line bg-surface" />)}
+    </div>
+    <figcaption>Teclas de tecnologías pendientes</figcaption>
+  </figure>
+</div>
+
+<style>
+  .composition {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 11.6vw, 4rem);
+    letter-spacing: -0.055em;
+    word-spacing: 0.045em;
+    line-height: 1.04;
+  }
+
+  p {
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+  }
+
+  svg {
+    width: 100%;
+    max-width: 13rem;
+    margin-inline: auto;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    font: 0.75rem/1.5 var(--font-mono);
+    color: var(--color-muted);
+  }
+
+  .keys {
+    --gap: clamp(0.375rem, 0.8vw, 0.75rem);
+    gap: var(--gap);
+    max-width: clamp(21rem, 45vw, 28rem);
+  }
+
+  .keys span {
+    aspect-ratio: 1.15;
+    border-radius: var(--radius-control);
+    box-shadow: 0 3px var(--color-line);
+  }
+
+  .keys span:nth-child(n + 8) {
+    translate: calc(50% + var(--gap) / 2);
+  }
+
+  @media (width >= 48rem) {
+    .composition {
+      grid-template-columns: 22% 1fr 22%;
+      gap: 0;
+    }
+
+    h1 {
+      font-size: min(6.6vw, 5.25rem);
+    }
+
+    svg {
+      max-width: none;
+    }
+  }
+</style>
