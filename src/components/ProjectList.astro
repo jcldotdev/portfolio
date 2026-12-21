@@ -4,10 +4,11 @@ import { projectFilters } from '../data/technologies';
 import ProjectCard from './ProjectCard.astro';
 ---
 
-{projectFilters.map(({ target, name, projectIds }) => (
+{projectFilters.map(({ target, name, projectIds, color }) => (
   <span
     id={target}
     data-project-filter={name}
+    data-filter-color={color}
     data-project-ids={projectIds.join(' ')}
     class="block scroll-mt-4"
   ></span>
@@ -15,7 +16,7 @@ import ProjectCard from './ProjectCard.astro';
 
 <div id="project-filter" class="mt-4 flex flex-wrap items-center justify-between gap-x-4" hidden>
   <p id="project-filter-summary" class="font-semibold text-subtitle" tabindex="-1"></p>
-  <a href="#proyectos" class="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+  <a href="#titulo-proyectos" class="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
     Ver todos los proyectos
   </a>
 </div>
@@ -33,6 +34,9 @@ import ProjectCard from './ProjectCard.astro';
     if (!notice || !summary) return;
 
     const target = document.getElementById(location.hash.slice(1));
+    // Los enlaces de navegación cambian de sección sin quitar el filtro.
+    if (target?.matches('header, section')) return;
+
     const technology = target?.dataset.projectFilter;
     const projectIds = target?.dataset.projectIds?.split(' ');
     const wasFiltered = !notice.hidden;
@@ -42,6 +46,7 @@ import ProjectCard from './ProjectCard.astro';
     }
 
     notice.hidden = !technology;
+    notice.dataset.filterColor = target?.dataset.filterColor ?? '';
     summary.textContent = technology ? `Proyectos con ${technology}` : '';
 
     if (moveFocus && technology) {
@@ -49,8 +54,7 @@ import ProjectCard from './ProjectCard.astro';
     } else if (moveFocus && wasFiltered && target) {
       // Al recuperar las tarjetas, los destinos inferiores cambian de posición.
       target.scrollIntoView();
-      const focusTarget = target.id === 'proyectos' ? document.getElementById('titulo-proyectos') : target;
-      focusTarget?.focus({ preventScroll: true });
+      target.focus({ preventScroll: true });
     }
   }
 

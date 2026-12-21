@@ -1,5 +1,12 @@
 Créditos de los iconos de tecnologías
 
+Perfiles de GitHub y LinkedIn. Bootstrap Icons, The Bootstrap Authors.
+Licencia MIT en bootstrap-icons-MIT.txt.
+https://icons.getbootstrap.com/icons/github/
+https://icons.getbootstrap.com/icons/linkedin/
+https://brand.github.com/foundations/logo
+https://brand.linkedin.com/in-logo
+
 Los logotipos se muestran para identificar las tecnologías relacionadas con los proyectos o los estudios.
 Los archivos se sirven localmente. Las adaptaciones se indican en cada crédito.
 

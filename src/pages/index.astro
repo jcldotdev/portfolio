@@ -1,4 +1,5 @@
 ---
+import Constellation from '../components/Constellation.astro';
 import Hero from '../components/Hero.astro';
 import ProjectList from '../components/ProjectList.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
@@ -8,16 +9,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const githubUrl = 'https://github.com/jcldotdev';
 const profiles = [
   { name: 'GitHub', url: githubUrl },
-  // Añadir LinkedIn aquí cuando se confirme el perfil.
 ];
 ---
 
 <BaseLayout title="Portfolio de Javier Cabrera Linares">
-  <div class="mx-auto max-w-content px-gutter">
+  <div class="isolate mx-auto max-w-content px-gutter">
     <header
       id="inicio"
       class="grid grid-cols-[1fr_auto] items-center gap-y-2 border-b border-line pt-4 pb-2
-        md:grid-cols-[auto_1fr_auto] md:py-5 lg:grid-cols-[1fr_auto_1fr]"
+        md:grid-cols-[1fr_auto_auto] md:gap-x-6 md:py-5 lg:gap-x-10"
     >
       <a href="#inicio" class="justify-self-start text-3xl font-extrabold tracking-tighter" aria-label="Javier Cabrera Linares, inicio">
         JCL.
@@ -26,20 +26,21 @@ const profiles = [
         aria-label="Principal"
         class="col-span-2 row-start-2 flex flex-wrap items-center justify-between gap-x-3 text-sm font-semibold
           max-[23rem]:grid max-[23rem]:grid-cols-2
-          md:col-span-1 md:col-start-2 md:row-start-1 md:justify-center md:gap-x-6 lg:gap-x-10"
+          md:col-span-1 md:col-start-2 md:row-start-1 md:gap-x-6 lg:gap-x-10"
       >
         <a href="#proyectos">Proyectos</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <div class="justify-self-end">
+      <div class="flex items-center justify-self-end">
+        <Constellation />
         <ThemeSwitcher />
       </div>
     </header>
 
     <main>
-      <Hero />
+      <Hero githubUrl={githubUrl} />
 
       <section id="proyectos">
         <h2 id="titulo-proyectos" tabindex="-1">Proyectos</h2>
@@ -53,7 +54,7 @@ const profiles = [
 
       <section id="sobre-mi" class="grid gap-6 md:grid-cols-[1fr_2fr]">
         <h2>Sobre mí</h2>
-        <div class="max-w-prose space-y-5">
+        <div class="bio max-w-prose space-y-5">
           <p class="text-heading font-semibold">
             Soy graduado en Economía por la Universidad de Granada y curso segundo de
             Desarrollo de Aplicaciones Web en la Escuela Arte Granada.
@@ -98,6 +99,10 @@ const profiles = [
 </BaseLayout>
 
 <style>
+  header, footer, h2, #contacto a {
+    text-shadow: 0 0 0.25rem var(--color-background), 0 0 0.5rem var(--color-background);
+  }
+
   nav a, footer a {
     display: inline-flex;
     align-items: center;
@@ -108,6 +113,11 @@ const profiles = [
 
   nav a:hover, footer a:hover {
     text-decoration: underline;
+  }
+
+  .bio {
+    background-color: color-mix(in srgb, var(--color-background) 90%, transparent);
+    box-shadow: 0 0 1rem 0.5rem var(--color-background);
   }
 
   section {

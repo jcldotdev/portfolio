@@ -1,7 +1,7 @@
 <button
   type="button"
   data-theme-switcher
-  class="theme-switcher grid size-11 cursor-pointer place-items-center rounded-control border border-muted bg-surface text-foreground"
+  class="theme-switcher grid size-11 cursor-pointer place-items-center rounded-control text-foreground hover:bg-surface"
   disabled
 >
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -63,12 +63,5 @@
   [data-next-theme="light"] .moon,
   [data-next-theme="dark"] .sun {
     display: none;
-  }
-
-  @media (hover: hover) {
-    .theme-switcher:hover {
-      background-color: var(--color-background);
-      border-color: var(--color-foreground);
-    }
   }
 </style>

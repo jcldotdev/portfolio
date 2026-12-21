@@ -17,8 +17,8 @@ Portfolio profesional de Javier Cabrera Linares, estudiante de 2.º de Desarroll
 
 Orden de la página principal:
 
-1. Header discreto: navegación por secciones y selector de tema.
-2. Hero: retrato, nombre y subtítulo centrados, con las teclas de tecnologías debajo.
+1. Header discreto con navegación por secciones, control de la constelación y selector de tema.
+2. Hero con retrato circular, perfiles profesionales, nombre y subtítulo. Teclas de tecnologías debajo.
 3. Proyectos: portada de GymBook a ancho completo con título, descripción y tecnologías debajo. El resto en parejas cuando hay espacio.
 4. Trayectoria: próxima etapa profesional, formación y experiencia reales, sin mostrar fechas.
 5. Sobre mí: perfil profesional e intereses.
@@ -44,28 +44,26 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato y lo
 | Texto secundario | #52525B | #A3A3A3 |
 
 - Centralizar tokens semánticos; evitar colores duplicados o estilos inconsistentes.
-- El header muestra un único botón de tema compacto y con borde. La luna indica que cambia a oscuro y el sol que cambia a claro. La etiqueta accesible describe la próxima acción.
+- En escritorio, la navegación se alinea a la derecha junto a los controles de pausa y tema. En móvil conserva su segunda fila. El botón de tema no tiene borde permanente. Ambos controles miden 44 × 44 px y conservan el foco visible. La luna indica que cambia a oscuro y el sol que cambia a claro. La etiqueta accesible describe la próxima acción.
 - En la primera visita se aplica la preferencia del sistema y se siguen sus cambios hasta la primera pulsación. El botón alterna entre claro y oscuro y guarda cada elección en `localStorage`.
 - Las elecciones antiguas de claro y oscuro siguen siendo válidas. El valor antiguo `system`, la ausencia de valor y los valores desconocidos siguen la preferencia del sistema. La elección guardada se aplica en la cabecera del documento antes de pintar la página.
 - Verificar contraste de textos, estados de foco y controles con ambos temas y con la preferencia del sistema.
 - Los tonos vivos identifican tecnologías y portadas; no inundar de color todo el fondo.
 - Bordes finos, esquinas moderadas (orientativamente 8–12 px), sombras suaves y espacio negativo.
 - Evitar estética cyberpunk, brillos excesivos, cristal en todas las superficies y degradados indiscriminados.
-- Tipografía principal propuesta: Manrope; alternativa Inter. IBM Plex Mono para pequeños detalles técnicos. No más de dos familias; verificar licencias y carga.
+- Tipografía principal Manrope. IBM Plex Mono para pequeños detalles técnicos. No más de dos familias; verificar licencias y carga.
 - Contenedor de contenido centrado con ancho máximo orientativo de 1200–1280 px. La composición del hero se ajustará de manera independiente si es necesario.
 - Responsive fluido: dos columnas de proyectos en escritorio y una por debajo de aproximadamente 1000 px; fijar el punto exacto tras comprobar legibilidad y capturas. No crear scroll horizontal de página ni forzar una altura de pantalla que recorte contenidos.
 
-## 4. Hero centrado
+## 4. Hero
 
-El retrato ocupa un único espacio visual centrado, sobre el nombre y el subtítulo «Web Developer». El nombre usa Manrope en una escala fluida y puede repartirse en dos líneas equilibradas en móvil. El fondo del hero lleva estrellas estáticas y discretas, con contraste suficiente para que el texto conserve la prioridad.
+La composición definitiva es lateral y compacta. El conjunto queda centrado en el contenedor. En escritorio, el retrato frontal se sitúa a la izquierda y mide aproximadamente entre 150 y 180 px de alto. A su derecha se muestran los enlaces de perfil con iconos locales y etiquetas accesibles, el nombre completo en Manrope y «Web Developer» en el mismo color que el nombre. Las 13 teclas ocupan una fila independiente a partir de 64 rem.
+
+Por debajo de 48 rem la presentación se apila y centra, con el retrato encima de los perfiles. Las teclas se reparten en filas centradas según el espacio disponible. La comparación de composiciones queda cerrada.
 
 ### 4.1. Retrato
 
-Ilustración monocromática a partir de una fotografía que aportará el titular. Preferencia por posterizado o híbrido entre posterizado y pintura digital semirrealista; grafito como alternativa. Estética sobria, no caricaturesca.
-
-Trazado facial geométrico original inspirado en el efecto de líneas blancas de Disclosure, sin calcar el diseño. Idealmente dos capas: ilustración rasterizada y trazado SVG alineado, animable mediante dibujo progresivo. Ajustar contraste al tema, encuadre y composición final. No publicar ni incorporar al repositorio la fotografía personal original. La ilustración puede seguir siendo reconocible; no afirmar anonimato.
-
-Hasta que haya una imagen aprobada, utilizar un espacio reservado claramente identificado en desarrollo. No generar ni publicar una representación facial del titular sin su foto y aprobación.
+La ilustración personal posterizada en escala de grises permanece estática dentro de un círculo de 152 a 176 px de diámetro. El fondo neutro usa el token de borde de cada tema. El recorte centrado con `object-fit: cover` aprovecha la transparencia del original y da prioridad al rostro sin deformarlo. Astro genera versiones WebP de varios tamaños a partir de `src/assets/technologies/portrait.png` y respeta su proporción. Se descartan las líneas faciales decorativas y la transformación del retrato mediante partículas.
 
 ### 4.2. Teclas de tecnologías
 
@@ -91,11 +89,17 @@ Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tai
 
 Una tecla lleva al proyecto asociado o filtra la sección de proyectos por tecnología si hay varios trabajos relacionados. En la vista filtrada, «Ver todos los proyectos» recupera la lista completa. Las tecnologías pendientes de evidencia en proyectos llevan a la entrada de DAW. Cada tecla tiene nombre accesible y se activa con teclado o con un toque.
 
-### 4.3. Transformación opcional del retrato
+### 4.3. Constelación global de la página principal
 
-La transformación del retrato mediante partículas es una mejora opcional para una fase posterior. La interacción ocuparía el mismo espacio del retrato y conservaría sus dimensiones para evitar saltos en la composición. El retrato estático seguirá disponible para movimiento reducido y como alternativa en pantallas pequeñas o equipos menos potentes.
+`Constellation.astro` contiene un único Canvas 2D decorativo, fijo al área visible del navegador y detrás de todas las secciones. El fondo no captura eventos. Las tarjetas conservan sus superficies y el fondo se atenúa bajo la presentación y el texto de «Sobre mí». La lógica de dibujo reside en `src/utils/constellation.ts`.
 
-Si se explora el efecto, empezar por un prototipo aislado en Canvas 2D. Evaluar Three.js o WebGL solo si aportan una ventaja demostrable. Cualquier respuesta a las teclas debe poder activarse también con el teclado y mantener legible el nombre de la tecnología.
+En reposo, las estrellas y las conexiones son monocromáticas y siguen el tema. Las estrellas se desplazan lentamente y cada trazo sigue sus extremos y se atenúa con la distancia. Al pasar el cursor o enfocar una tecla con el teclado, toda la red adopta de inmediato el color del catálogo. Una onda de luz parte de la tecla si se permite el movimiento. La previsualización es independiente de `technology-select`.
+
+Al activar un filtro, la lista de proyectos comunica su color al Canvas. Se mantiene al desplazarse y al navegar entre secciones. Otra tecla puede previsualizar su color temporalmente. Al salir de ella vuelve el color del filtro. «Ver todos los proyectos» recupera la lista completa y el tono del tema. Los enlaces a un proyecto concreto o a formación no activan filtros. El texto y las superficies conservan sus colores neutros.
+
+El botón junto al selector de tema permite pausar o reanudar la constelación. Con `prefers-reduced-motion: reduce` permanece visible y deshabilitado. Tanto la pausa como el movimiento reducido detienen el desplazamiento y la onda, pero el color se repinta al cambiar de tecla, filtro o tema. Sin JavaScript o Canvas se muestran estrellas estáticas mediante CSS. Las teclas conservan sus enlaces y el foco visible.
+
+La densidad se calcula por el área visible, aproximadamente una estrella por cada 3300 px², con un máximo de 420 estrellas y 420 conexiones. La escala de dibujo se limita a 2. Un solo bucle de `requestAnimationFrame` apunta a 30 fotogramas por segundo y se detiene al ocultar la pestaña. Salir del hero no interrumpe el movimiento.
 
 ## 5. Proyectos principales
 
@@ -158,7 +162,7 @@ Línea vertical con tarjetas alternadas en escritorio y una columna legible en p
 
 Sobre mí incluye la experiencia profesional previa, la formación en Economía y DAW y la formación AWS Academy Cloud Foundations. «Inglés — C1 Advanced (Cambridge)» se destaca visualmente. Mantener las afirmaciones ajustadas al CV. No presentar cursos como experiencia laboral.
 
-El pie de página muestra «jcldotdev» como enlace a https://github.com/jcldotdev. El perfil de LinkedIn queda pendiente de confirmar antes de publicar. No incluir teléfono ni descarga del CV.
+El pie de página muestra «jcldotdev» como enlace a https://github.com/jcldotdev. El hero enlaza al mismo perfil de GitHub y al perfil de LinkedIn confirmado por el titular en https://www.linkedin.com/in/javier-cabrera-linares-36732a428/. No incluir teléfono ni descarga del CV.
 
 ## 7. Movimiento, accesibilidad y rendimiento
 
@@ -174,9 +178,8 @@ El pie de página muestra «jcldotdev» como enlace a https://github.com/jcldotd
 Referencias de inspiración, no plantillas para clonar:
 
 - Teclas: https://github.com/Naresh-Khatri/3d-portfolio
-- Distribución de proyectos y trayectoria: https://github.com/yujisatojr/react-portfolio-template y https://yujisatojr.github.io/react-portfolio-template/
+- Composición lateral del hero, proyectos y trayectoria: https://github.com/yujisatojr/react-portfolio-template y https://yujisatojr.github.io/react-portfolio-template/
 - Comparación clásica: https://devfolio.js.org/
-- Efecto facial: referencia visual de Disclosure proporcionada por el titular; trazado propio.
 - Animación: https://simpleparallax.com/, https://atroposjs.com/, https://lenis.dev/, https://dixonandmoe.com/rellax/, https://michalsnik.github.io/aos/, https://gsap.com/docs/v3/Plugins/ScrollTrigger/, https://scroll.locomotive.ca/.
 
 Stack acordado para el portfolio: Astro, TypeScript y Tailwind CSS v4. React solo en interacciones que lo justifiquen; CSS nativo, SVG y Canvas; GSAP/ScrollTrigger cuando haga falta. Three.js y Lenis pendientes de validación. GitHub Actions y GitHub Pages como propuesta inicial de publicación estática. Aplicaciones con backend en repositorios y despliegues independientes. No instalar todas las dependencias en la fase inicial.
@@ -187,7 +190,7 @@ Entorno del titular: Linux Mint 22.3, Node 24 mediante NVM, npm 11, VS Code con 
 
 1. Repositorio, documentación, Astro/TypeScript/Tailwind y comprobación de compilación.
 2. Tokens de tema, estructura, navegación, diseño responsive y contenido base con espacios reservados.
-3. Hero, retrato y prototipos de teclas. La transformación del retrato mediante partículas se puede explorar como mejora opcional.
+3. Hero lateral, retrato circular estático, teclas y constelación global reactiva.
 4. Presentación de GymBook, mejora del proyecto y demo cuando corresponda.
 5. STEM Farm, Cine, R&M Wiki y galería frontend. Trayectoria y contacto.
 6. Transiciones, accesibilidad, rendimiento, enlaces, SEO, revisión de privacidad y despliegue.
@@ -198,15 +201,8 @@ Antes de publicar se deben sustituir espacios reservados y verificar que proyect
 ## 10. Mejoras visuales pendientes
 
 - Diseñar un logotipo personal JCL y su favicon.
-- Incorporar el retrato personalizado monocromático.
-- Comparar la composición centrada y lateral con el retrato real.
-- Ajustar el tamaño del retrato y la tipografía definitiva.
-- Mejorar la distribución e intensidad del fondo de estrellas.
-- Evaluar una animación opcional mediante partículas que transforme el retrato en el nombre de una tecnología.
 - Diferenciar sutilmente las secciones.
 - Incorporar animaciones de entrada durante el scroll.
 - Realizar una revisión estética global cuando estén incorporados los proyectos reales.
 - Aumentar ligeramente la sombra lateral derecha de las teclas.
-- Eliminar el borde visible del botón de tema y conservar el foco accesible y su área interactiva.
-- Alinear la navegación a la derecha junto al selector de tema.
 - Revisar alternativas gráficas para Spring Boot y Docker.

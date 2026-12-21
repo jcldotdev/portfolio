@@ -24,10 +24,25 @@ El catálogo está en `src/data/technologies.ts`. Los destinos se obtienen de
 evidencias complementarias, como SQL a través de JPA en GymBook.
 
 Cada tecla usa un enlace interno y emite el evento `technology-select` con
-el identificador en `detail.id`. El filtro de proyectos se controla mediante
-el fragmento de la URL. Los enlaces siguen funcionando sin JavaScript y la
-lista de proyectos se muestra completa en ese caso.
+el identificador en `detail.id`. El fragmento de la URL activa el filtro de
+proyectos. Al navegar entre secciones se mantiene el filtro en la página
+actual. «Ver todos los proyectos» recupera la lista completa. Los enlaces
+siguen funcionando sin JavaScript y la lista se muestra completa en ese caso.
 
 Los SVG de Java y SQL se importan desde `src/assets/technologies/`. Los demás
 iconos locales están en `public/icons/technologies/`. Sus orígenes y licencias
 figuran en `public/licenses/technology-icons.txt`.
+
+## Comprobación de la constelación
+
+Repite estas comprobaciones en la portada con `npm run dev` y después con
+`npm run build` y `npm run preview`.
+
+1. Compara dos capturas de la misma zona con tres segundos de diferencia,
+   sin recargar. Comprueba el desplazamiento de las estrellas y de sus líneas.
+2. Usa la pausa junto al botón de tema. Las posiciones deben quedar fijas,
+   pero el cursor y la tecla Tab deben seguir cambiando el color del fondo.
+3. Activa HTML, recorre las secciones y vuelve a Proyectos. El fondo debe
+   conservar el color de HTML hasta pulsar «Ver todos los proyectos».
+4. Comprueba ambos temas y la preferencia del sistema. Con movimiento
+   reducido, el botón de pausa queda deshabilitado y el color sigue activo.
