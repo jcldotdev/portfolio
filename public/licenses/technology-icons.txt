@@ -1,0 +1,42 @@
+Créditos de los iconos de tecnologías
+
+Los logotipos se muestran para identificar las tecnologías relacionadas con los proyectos o los estudios.
+Los archivos se sirven localmente y conservan sus formas y colores de origen.
+
+HTML5. W3C. Creative Commons Atribución 3.0.
+https://www.w3.org/html/logo/
+https://creativecommons.org/licenses/by/3.0/
+
+CSS. CSS-Next Community Group y Javi Aguilar. CC0 1.0.
+https://github.com/CSS-Next/logo.css
+https://creativecommons.org/publicdomain/zero/1.0/
+
+JavaScript. Logo.js, Christopher Williams y la comunidad de JSConf.
+https://github.com/voodootikigod/logo.js
+Licencia MIT en javascript-logo-MIT.txt.
+
+PHP. Colin Viebrock. Creative Commons Atribución-CompartirIgual 4.0.
+https://www.php.net/download-logos.php
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Bootstrap. The Bootstrap Authors. Uso de referencia según sus directrices de marca.
+https://getbootstrap.com/docs/5.3/about/brand/
+Licencia MIT en bootstrap-MIT.txt.
+
+Tailwind CSS. Tailwind Labs Inc. Uso de referencia según sus directrices de marca.
+https://tailwindcss.com/brand
+
+Laravel. Laravel. Recurso del repositorio oficial, sujeto a su política de marca.
+https://github.com/laravel/art/blob/master/laravel-logo.svg
+https://laravel.com/legal/trademark
+
+Git. Jason Long. Creative Commons Atribución 3.0.
+https://git-scm.com/downloads/logos
+https://creativecommons.org/licenses/by/3.0/
+
+WordPress. WordPress Foundation. Variante azul de Wikimedia Commons bajo GPL 2.0 o posterior.
+https://commons.wikimedia.org/wiki/File:WordPress_blue_logo.svg
+https://wordpressfoundation.org/trademark-policy/
+Texto de la licencia en GPL-2.0.txt.
+
+Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries.

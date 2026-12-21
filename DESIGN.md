@@ -67,7 +67,7 @@ Hasta que haya una imagen aprobada, utilizar un espacio reservado claramente ide
 
 ### 4.2. Teclas de tecnologías
 
-Teclas individuales de mayor tamaño y con apariencia física en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Las teclas seguirán siendo estáticas hasta la fase de interacción. Para esa fase se prevén superficies neutras, logotipos con colores propios, relieve, animación de pulsación y estados hover y focus visibles. Sin sonido por defecto.
+Teclas individuales con apariencia física en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Tienen superficies neutras, logotipos locales en color o texto, relieve, pulsación mediante CSS y foco visible. Al pasar el cursor o usar el teclado se muestra el nombre de la tecnología. Sin sonido por defecto.
 
 Cada tecla sirve de acceso directo a trabajos o formación relacionados; no es solo decoración. La persona puede continuar haciendo scroll y ver GymBook sin utilizar las teclas.
 
@@ -85,7 +85,7 @@ Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tai
 | WordPress | Formación de 2.º; sin aplicación independiente |
 | Docker/Git | Trayectoria y evidencias reales de despliegue/control de versiones cuando estén disponibles |
 
-Si una tecnología corresponde a varios trabajos, facilitar acceso a ellos desde la misma sección sin duplicar tarjetas ni inventar contenido. La interacción exacta (ancla, lista o filtro) se concretará al implementar el componente. Las teclas tendrán nombre accesible incluso cuando solo se muestre su logotipo. El foco de teclado también activa la indicación visual. En táctil, pulsar lleva al destino sin depender del hover.
+Una tecla lleva al proyecto asociado o filtra la sección de proyectos por tecnología si hay varios trabajos relacionados. En la vista filtrada, «Ver todos los proyectos» recupera la lista completa. Las tecnologías pendientes de evidencia en proyectos llevan a la entrada de DAW. Cada tecla tiene nombre accesible y se activa con teclado o con un toque.
 
 ### 4.3. Transformación opcional del retrato
 

@@ -8,8 +8,8 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class:list={[
-  'grid grid-rows-[auto_1fr] overflow-hidden rounded-panel border border-line bg-surface',
+<article id={project.id} data-project-id={project.id} tabindex="-1" class:list={[
+  'grid scroll-mt-4 grid-rows-[auto_1fr] overflow-hidden rounded-panel border border-line bg-surface',
   project.featured && 'lg:col-span-2',
 ]}>
   <div class:list={[

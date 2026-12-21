@@ -15,3 +15,17 @@ contenedor tiene un máximo de 1280 px con el tamaño de fuente raíz predetermi
 
 Manrope e IBM Plex Mono se sirven localmente. Sus avisos y licencias SIL Open
 Font License 1.1 están en `public/licenses/`.
+
+## Teclas de tecnologías
+
+El catálogo está en `src/data/technologies.ts`. Los destinos se obtienen de
+`src/data/projects.ts`. El campo `relatedTechnologies` permite registrar
+evidencias complementarias, como SQL a través de JPA en GymBook.
+
+Cada tecla usa un enlace interno y emite el evento `technology-select` con
+el identificador en `detail.id`. El filtro de proyectos se controla mediante
+el fragmento de la URL. Los enlaces siguen funcionando sin JavaScript y la
+lista de proyectos se muestra completa en ese caso.
+
+Los iconos locales están en `public/icons/technologies/`. Sus orígenes y
+licencias figuran en `public/licenses/technology-icons.txt`.

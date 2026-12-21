@@ -1,3 +1,5 @@
+export const dawEntryId = 'formacion-daw';
+
 export const trajectory = [
   {
     category: 'Próxima etapa',
@@ -6,6 +8,7 @@ export const trajectory = [
     upcoming: true,
   },
   {
+    id: dawEntryId,
     category: 'Formación en curso',
     title: 'Desarrollo de Aplicaciones Web',
     organization: '2.º en Escuela Arte Granada · 1.º en Escuela STEM Granada',

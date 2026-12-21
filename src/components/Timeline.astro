@@ -3,10 +3,10 @@ import { trajectory } from '../data/trajectory';
 ---
 
 <ol class="relative grid gap-6 lg:gap-0">
-  {trajectory.map(({ category, title, organization, description, upcoming }) => (
+  {trajectory.map(({ id, category, title, organization, description, upcoming }) => (
     <li class="relative pl-7 lg:w-1/2 lg:pl-10 lg:odd:pr-10 lg:odd:pl-0 lg:even:ml-auto">
-      <div class:list={[
-        'rounded-panel border bg-surface p-6 sm:p-8',
+      <div id={id} tabindex={id ? '-1' : undefined} class:list={[
+        'scroll-mt-4 rounded-panel border bg-surface p-6 sm:p-8',
         upcoming ? 'border-dashed border-muted' : 'border-line',
       ]}>
         <p class="font-mono text-xs tracking-wider text-muted uppercase">{category}</p>

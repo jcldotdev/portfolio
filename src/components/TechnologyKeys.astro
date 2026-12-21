@@ -1,0 +1,145 @@
+---
+import { technologies } from '../data/technologies';
+
+const iconsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technologies/`;
+---
+
+<nav aria-label="Tecnologías" class="mt-10 sm:mt-14">
+  <ul class="keys relative mx-auto flex flex-wrap justify-center lg:grid lg:grid-cols-13">
+    {technologies.map(({ id, name, color, icon, target }) => (
+      <li>
+        <a
+          href={`#${target}`}
+          aria-label={name}
+          data-technology={id}
+          style={{ '--technology-color': color }}
+          class="key block rounded-control"
+        >
+          <span class="keycap" aria-hidden="true">
+            {icon
+              ? <img src={iconsPath + icon} alt="" width="40" height="40" />
+              : <span class="key-text">{name}</span>}
+          </span>
+          <span class="key-name" aria-hidden="true">{name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  for (const key of document.querySelectorAll<HTMLAnchorElement>('[data-technology]')) {
+    key.addEventListener('click', () => {
+      key.dispatchEvent(new CustomEvent('technology-select', {
+        bubbles: true,
+        detail: { id: key.dataset.technology },
+      }));
+    });
+  }
+</script>
+
+<style>
+  .keys {
+    --key-width: clamp(2.75rem, 13.5vw, 3.75rem);
+    --key-gap: 0.75rem;
+    column-gap: var(--key-gap);
+    row-gap: 1rem;
+    max-width: calc(5 * var(--key-width) + 4 * var(--key-gap));
+    padding-bottom: 2rem;
+  }
+
+  .key {
+    width: var(--key-width);
+  }
+
+  .keycap {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.15;
+    min-height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-muted) 65%, var(--color-line));
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    box-shadow: inset 0 1px var(--color-line), 0 4px var(--color-line);
+    transition: translate 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  }
+
+  .keycap img {
+    width: min(68%, 2.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .key-text {
+    padding-inline: 0.125rem;
+    font: clamp(0.625rem, 1.5vw, 0.8125rem)/1.15 var(--font-mono);
+    color: var(--color-foreground);
+  }
+
+  .key-name {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    visibility: hidden;
+    color: var(--color-foreground);
+    font: 0.8125rem/1.5 var(--font-mono);
+    pointer-events: none;
+  }
+
+  .key:focus-visible .keycap {
+    background-color: color-mix(in srgb, var(--color-surface) 92%, var(--technology-color));
+  }
+
+  .key:focus-visible .key-name {
+    visibility: visible;
+  }
+
+  @media (hover: hover) {
+    .key:hover .keycap {
+      background-color: color-mix(in srgb, var(--color-surface) 92%, var(--technology-color));
+      box-shadow: inset 0 1px var(--color-line), 0 4px var(--color-line),
+        0 0 1rem color-mix(in srgb, var(--technology-color) 20%, transparent);
+    }
+
+    .key:hover .key-name {
+      visibility: visible;
+    }
+
+    .keys:has(.key:hover) .key:not(:hover) .key-name {
+      visibility: hidden;
+    }
+  }
+
+  .key:active .keycap {
+    translate: 0 3px;
+    box-shadow: inset 0 1px var(--color-line), 0 1px var(--color-line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .keycap {
+      transition: none;
+    }
+
+    .key:active .keycap {
+      translate: none;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .keys {
+      max-width: calc(7 * var(--key-width) + 6 * var(--key-gap));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .keys {
+      --key-width: 4.5rem;
+      max-width: calc(13 * var(--key-width) + 12 * var(--key-gap));
+    }
+
+    .key {
+      width: 100%;
+    }
+  }
+</style>

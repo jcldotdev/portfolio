@@ -1,0 +1,59 @@
+---
+import { projects } from '../data/projects';
+import { projectFilters } from '../data/technologies';
+import ProjectCard from './ProjectCard.astro';
+---
+
+{projectFilters.map(({ target, name, projectIds }) => (
+  <span
+    id={target}
+    data-project-filter={name}
+    data-project-ids={projectIds.join(' ')}
+    class="block scroll-mt-4"
+  ></span>
+))}
+
+<div id="project-filter" class="mt-4 flex flex-wrap items-center justify-between gap-x-4" hidden>
+  <p id="project-filter-summary" class="font-semibold text-subtitle" tabindex="-1"></p>
+  <a href="#proyectos" class="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+    Ver todos los proyectos
+  </a>
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+  {projects.map((project) => <ProjectCard project={project} />)}
+</div>
+
+<script>
+  const notice = document.querySelector<HTMLElement>('#project-filter');
+  const summary = document.querySelector<HTMLElement>('#project-filter-summary');
+  const projects = document.querySelectorAll<HTMLElement>('[data-project-id]');
+
+  function applyProjectFilter(moveFocus: boolean) {
+    if (!notice || !summary) return;
+
+    const target = document.getElementById(location.hash.slice(1));
+    const technology = target?.dataset.projectFilter;
+    const projectIds = target?.dataset.projectIds?.split(' ');
+    const wasFiltered = !notice.hidden;
+
+    for (const project of projects) {
+      project.hidden = projectIds !== undefined && !projectIds.includes(project.id);
+    }
+
+    notice.hidden = !technology;
+    summary.textContent = technology ? `Proyectos con ${technology}` : '';
+
+    if (moveFocus && technology) {
+      summary.focus({ preventScroll: true });
+    } else if (moveFocus && wasFiltered && target) {
+      // Al recuperar las tarjetas, los destinos inferiores cambian de posición.
+      target.scrollIntoView();
+      const focusTarget = target.id === 'proyectos' ? document.getElementById('titulo-proyectos') : target;
+      focusTarget?.focus({ preventScroll: true });
+    }
+  }
+
+  applyProjectFilter(false);
+  window.addEventListener('hashchange', () => applyProjectFilter(true));
+</script>
