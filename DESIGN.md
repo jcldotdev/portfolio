@@ -44,8 +44,10 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato y lo
 | Texto secundario | #52525B | #A3A3A3 |
 
 - Centralizar tokens semánticos; evitar colores duplicados o estilos inconsistentes.
-- Claro, oscuro y sistema. Sistema como opción inicial; persistir elecciones explícitas y reaccionar a cambios del sistema cuando esa opción esté activa. Evitar el destello de tema incorrecto.
-- Verificar contraste de textos, estados de foco y controles en los tres modos.
+- El header muestra un único botón de tema compacto y con borde. La luna indica que cambia a oscuro y el sol que cambia a claro. La etiqueta accesible describe la próxima acción.
+- En la primera visita se aplica la preferencia del sistema y se siguen sus cambios hasta la primera pulsación. El botón alterna entre claro y oscuro y guarda cada elección en `localStorage`.
+- Las elecciones antiguas de claro y oscuro siguen siendo válidas. El valor antiguo `system`, la ausencia de valor y los valores desconocidos siguen la preferencia del sistema. La elección guardada se aplica en la cabecera del documento antes de pintar la página.
+- Verificar contraste de textos, estados de foco y controles con ambos temas y con la preferencia del sistema.
 - Los tonos vivos identifican tecnologías y portadas; no inundar de color todo el fondo.
 - Bordes finos, esquinas moderadas (orientativamente 8–12 px), sombras suaves y espacio negativo.
 - Evitar estética cyberpunk, brillos excesivos, cristal en todas las superficies y degradados indiscriminados.
@@ -55,7 +57,7 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato y lo
 
 ## 4. Hero centrado
 
-El retrato ocupa un único espacio visual centrado, sobre el nombre y el subtítulo «Web Developer». El nombre utiliza un tamaño moderado y puede ocupar dos líneas en móvil. El fondo del hero lleva estrellas estáticas y discretas, con contraste suficiente para que el texto conserve la prioridad.
+El retrato ocupa un único espacio visual centrado, sobre el nombre y el subtítulo «Web Developer». El nombre usa Manrope en una escala fluida y puede repartirse en dos líneas equilibradas en móvil. El fondo del hero lleva estrellas estáticas y discretas, con contraste suficiente para que el texto conserve la prioridad.
 
 ### 4.1. Retrato
 
@@ -67,7 +69,9 @@ Hasta que haya una imagen aprobada, utilizar un espacio reservado claramente ide
 
 ### 4.2. Teclas de tecnologías
 
-Teclas individuales con apariencia física en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Tienen superficies neutras, logotipos locales en color o texto, relieve, pulsación mediante CSS y foco visible. Al pasar el cursor o usar el teclado se muestra el nombre de la tecnología. Sin sonido por defecto.
+Teclas individuales con apariencia de tecla mecánica en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Cada tecla tiene una cara y una base neutras diferenciadas, con sombra hacia abajo y a la derecha. La cara se hunde al pulsarla sin afectar a la distribución y el movimiento se desactiva con la preferencia de movimiento reducido. Al pasar el cursor o enfocar con el teclado se muestra el nombre justo encima de su tecla, sin desplazar el contenido. El color de la tecnología resalta la tecla en ambos temas. El foco conserva un contorno visible. Sin sonido por defecto.
+
+Los iconos se sirven localmente y su tamaño visual se equilibra respetando sus proporciones. Java se identifica con Duke y SQL con un icono genérico de base de datos. Spring Boot y Docker se identifican con texto por las condiciones de uso de sus logotipos. Los créditos y las licencias se documentan en `public/licenses/technology-icons.txt`.
 
 Cada tecla sirve de acceso directo a trabajos o formación relacionados; no es solo decoración. La persona puede continuar haciendo scroll y ver GymBook sin utilizar las teclas.
 
@@ -190,3 +194,19 @@ Entorno del titular: Linux Mint 22.3, Node 24 mediante NVM, npm 11, VS Code con 
 7. Incorporar el proyecto final de 2.º DAW y futuras actualizaciones.
 
 Antes de publicar se deben sustituir espacios reservados y verificar que proyectos, enlaces y afirmaciones representan trabajo real. Una página base en desarrollo no es un resultado publicable.
+
+## 10. Mejoras visuales pendientes
+
+- Diseñar un logotipo personal JCL y su favicon.
+- Incorporar el retrato personalizado monocromático.
+- Comparar la composición centrada y lateral con el retrato real.
+- Ajustar el tamaño del retrato y la tipografía definitiva.
+- Mejorar la distribución e intensidad del fondo de estrellas.
+- Evaluar una animación opcional mediante partículas que transforme el retrato en el nombre de una tecnología.
+- Diferenciar sutilmente las secciones.
+- Incorporar animaciones de entrada durante el scroll.
+- Realizar una revisión estética global cuando estén incorporados los proyectos reales.
+- Aumentar ligeramente la sombra lateral derecha de las teclas.
+- Eliminar el borde visible del botón de tema y conservar el foco accesible y su área interactiva.
+- Alinear la navegación a la derecha junto al selector de tema.
+- Revisar alternativas gráficas para Spring Boot y Docker.

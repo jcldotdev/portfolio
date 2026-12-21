@@ -5,8 +5,9 @@ Portfolio profesional de Javier Cabrera Linares.
 ## Muestra del sistema de diseño
 
 Ejecuta `npm run dev` y abre `/diseno/`. La página permite revisar los colores,
-la tipografía y los controles en los tres modos de apariencia. Elimina esta
-página temporal antes de publicar el portfolio.
+la tipografía y los controles en claro y oscuro. La primera visita sigue la
+preferencia del sistema hasta que se pulsa el botón de tema. Elimina esta página
+temporal antes de publicar el portfolio.
 
 Los tokens de `src/styles/global.css` se usan mediante utilidades de Tailwind
 como `bg-surface`, `border-line` y `text-muted`. La cuadrícula de espaciado es de
@@ -27,5 +28,6 @@ el identificador en `detail.id`. El filtro de proyectos se controla mediante
 el fragmento de la URL. Los enlaces siguen funcionando sin JavaScript y la
 lista de proyectos se muestra completa en ese caso.
 
-Los iconos locales están en `public/icons/technologies/`. Sus orígenes y
-licencias figuran en `public/licenses/technology-icons.txt`.
+Los SVG de Java y SQL se importan desde `src/assets/technologies/`. Los demás
+iconos locales están en `public/icons/technologies/`. Sus orígenes y licencias
+figuran en `public/licenses/technology-icons.txt`.

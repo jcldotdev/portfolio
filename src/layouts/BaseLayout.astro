@@ -19,6 +19,7 @@ const { title } = Astro.props;
       try {
         const theme = localStorage.getItem(themeStorageKey);
 
+        // El valor anterior «system» y la ausencia de elección usan el esquema del navegador.
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.dataset.theme = theme;
         }

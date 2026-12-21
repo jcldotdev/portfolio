@@ -1,11 +1,9 @@
 ---
 import { technologies } from '../data/technologies';
-
-const iconsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technologies/`;
 ---
 
 <nav aria-label="Tecnologías" class="mt-10 sm:mt-14">
-  <ul class="keys relative mx-auto flex flex-wrap justify-center lg:grid lg:grid-cols-13">
+  <ul class="keys mx-auto flex flex-wrap justify-center lg:grid lg:grid-cols-13">
     {technologies.map(({ id, name, color, icon, target }) => (
       <li>
         <a
@@ -15,10 +13,12 @@ const iconsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technolo
           style={{ '--technology-color': color }}
           class="key block rounded-control"
         >
-          <span class="keycap" aria-hidden="true">
-            {icon
-              ? <img src={iconsPath + icon} alt="" width="40" height="40" />
-              : <span class="key-text">{name}</span>}
+          <span class="key-body" aria-hidden="true">
+            <span class="keycap">
+              {icon
+                ? <img src={icon} alt="" width="40" height="40" />
+                : <span class="key-text">{name}</span>}
+            </span>
           </span>
           <span class="key-name" aria-hidden="true">{name}</span>
         </a>
@@ -49,26 +49,65 @@ const iconsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technolo
   }
 
   .key {
+    position: relative;
     width: var(--key-width);
+    --key-tint: light-dark(
+      color-mix(in srgb, var(--color-surface), var(--technology-color) 20%),
+      color-mix(in srgb, var(--color-surface), var(--technology-color) 44%)
+    );
+    --key-accent: light-dark(
+      color-mix(in srgb, var(--technology-color), var(--color-foreground) 25%),
+      color-mix(in srgb, var(--technology-color), var(--color-foreground) 30%)
+    );
+  }
+
+  .key-body {
+    display: block;
+    position: relative;
+  }
+
+  .key-body::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2px -5px 0;
+    border: 1px solid var(--key-edge, light-dark(#9F9FA6, #464646));
+    border-radius: var(--radius-control);
+    background: light-dark(#B8B8BE, #282828);
+    box-shadow: 2px 3px 4px light-dark(rgb(0 0 0 / 22%), rgb(0 0 0 / 60%));
+    transition: border-color 120ms ease;
   }
 
   .keycap {
+    position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: 1.15;
     min-height: 2.75rem;
-    border: 1px solid color-mix(in srgb, var(--color-muted) 65%, var(--color-line));
+    border: 1px solid var(--key-edge, light-dark(#B8B8BE, #4C4C4C));
     border-radius: var(--radius-control);
-    background: var(--color-surface);
-    box-shadow: inset 0 1px var(--color-line), 0 4px var(--color-line);
-    transition: translate 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    background-color: var(--key-face, light-dark(var(--color-surface), #161616));
+    box-shadow: inset 0 1px light-dark(#FFFFFF, #383838),
+      inset -1px -2px light-dark(rgb(0 0 0 / 9%), rgb(0 0 0 / 42%));
+    transition: translate 120ms ease, border-color 120ms ease, background-color 120ms ease;
   }
 
   .keycap img {
-    width: min(68%, 2.5rem);
-    height: auto;
-    aspect-ratio: 1;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--key-icon-size, min(70%, 2.5rem));
+    height: min(74%, 2.5rem);
     object-fit: contain;
+  }
+
+  .key[data-technology="php"],
+  .key[data-technology="tailwind"] {
+    --key-icon-size: min(80%, 2.875rem);
+  }
+
+  .key[data-technology="java"] img {
+    height: min(82%, 2.75rem);
+    filter: drop-shadow(0 0 1px light-dark(transparent, rgb(255 255 255 / 70%)));
   }
 
   .key-text {
@@ -79,16 +118,23 @@ const iconsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technolo
 
   .key-name {
     position: absolute;
-    inset-inline: 0;
-    bottom: 0;
+    z-index: 1;
+    left: 50%;
+    bottom: calc(100% + 0.125rem);
+    width: max-content;
+    padding-inline: 0.125rem;
+    translate: -50% 0;
     visibility: hidden;
+    background-color: var(--color-background);
     color: var(--color-foreground);
-    font: 0.8125rem/1.5 var(--font-mono);
+    font: 0.8125rem/1 var(--font-mono);
     pointer-events: none;
   }
 
-  .key:focus-visible .keycap {
-    background-color: color-mix(in srgb, var(--color-surface) 92%, var(--technology-color));
+  .key:focus-visible {
+    --key-face: var(--key-tint);
+    --key-edge: var(--key-accent);
+    outline-offset: 6px;
   }
 
   .key:focus-visible .key-name {
@@ -96,28 +142,24 @@ const iconsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technolo
   }
 
   @media (hover: hover) {
-    .key:hover .keycap {
-      background-color: color-mix(in srgb, var(--color-surface) 92%, var(--technology-color));
-      box-shadow: inset 0 1px var(--color-line), 0 4px var(--color-line),
-        0 0 1rem color-mix(in srgb, var(--technology-color) 20%, transparent);
+    .key:hover {
+      --key-face: var(--key-tint);
+      --key-edge: var(--key-accent);
     }
 
     .key:hover .key-name {
       visibility: visible;
     }
-
-    .keys:has(.key:hover) .key:not(:hover) .key-name {
-      visibility: hidden;
-    }
   }
 
   .key:active .keycap {
-    translate: 0 3px;
-    box-shadow: inset 0 1px var(--color-line), 0 1px var(--color-line);
+    translate: 1px 4px;
+    box-shadow: inset 0 1px rgb(0 0 0 / 20%);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .keycap {
+    .keycap,
+    .key-body::before {
       transition: none;
     }
 

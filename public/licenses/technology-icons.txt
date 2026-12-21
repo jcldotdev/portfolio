@@ -1,7 +1,7 @@
 Créditos de los iconos de tecnologías
 
 Los logotipos se muestran para identificar las tecnologías relacionadas con los proyectos o los estudios.
-Los archivos se sirven localmente y conservan sus formas y colores de origen.
+Los archivos se sirven localmente. Las adaptaciones se indican en cada crédito.
 
 HTML5. W3C. Creative Commons Atribución 3.0.
 https://www.w3.org/html/logo/
@@ -15,9 +15,21 @@ JavaScript. Logo.js, Christopher Williams y la comunidad de JSConf.
 https://github.com/voodootikigod/logo.js
 Licencia MIT en javascript-logo-MIT.txt.
 
+Java. Duke, mascota oficial creada por Joe Palrang para Sun Microsystems.
+Versión SVG de sbmehta a partir del original de Sun Microsystems. BSD de tres cláusulas.
+https://dev.java/duke/
+https://commons.wikimedia.org/wiki/File:Duke_(Java_mascot)_waving.svg
+https://www.oracle.com/a/ocom/docs/java-licensing-logo-guidelines-1908204.pdf#page=2
+Texto de la licencia en java-duke-BSD.txt.
+
 PHP. Colin Viebrock. Creative Commons Atribución-CompartirIgual 4.0.
 https://www.php.net/download-logos.php
 https://creativecommons.org/licenses/by-sa/4.0/
+
+SQL. Icono genérico Database de Lucide, derivado de Feather, con el trazo adaptado a ambos temas.
+https://lucide.dev/icons/database
+https://github.com/lucide-icons/lucide/blob/main/icons/database.svg
+Avisos ISC y MIT en lucide-LICENSE.txt.
 
 Bootstrap. The Bootstrap Authors. Uso de referencia según sus directrices de marca.
 https://getbootstrap.com/docs/5.3/about/brand/
@@ -39,4 +51,10 @@ https://commons.wikimedia.org/wiki/File:WordPress_blue_logo.svg
 https://wordpressfoundation.org/trademark-policy/
 Texto de la licencia en GPL-2.0.txt.
 
+Spring Boot se identifica por su nombre. Broadcom reserva el uso de los logotipos de Spring.
+Spring is a trademark of Broadcom Inc. and/or its subsidiaries.
+https://spring.io/trademarks/
+
+Docker se identifica por su nombre. Sus directrices requieren autorización para el logotipo.
 Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries.
+https://www.docker.com/legal/trademark-guidelines/

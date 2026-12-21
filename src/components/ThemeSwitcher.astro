@@ -1,52 +1,74 @@
-<label class="inline-flex flex-wrap items-center gap-2 text-sm font-semibold">
-  Apariencia
-  <select
-    data-theme-switcher
-    class="min-h-11 rounded-control border border-muted bg-surface px-3 text-foreground"
-    disabled
-  >
-    <option value="light">Claro</option>
-    <option value="dark">Oscuro</option>
-    <option value="system" selected>Sistema</option>
-  </select>
-</label>
+<button
+  type="button"
+  data-theme-switcher
+  class="theme-switcher grid size-11 cursor-pointer place-items-center rounded-control border border-muted bg-surface text-foreground"
+  disabled
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="moon" d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5a8.8 8.8 0 1 0 11.7 11.7Z" />
+    <g class="sun">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" />
+    </g>
+  </svg>
+</button>
 
 <script>
   import { themeStorageKey } from '../utils/theme';
 
   const root = document.documentElement;
-  const switches = document.querySelectorAll<HTMLSelectElement>('[data-theme-switcher]');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const switches = document.querySelectorAll<HTMLButtonElement>('[data-theme-switcher]');
+
+  function getNextTheme() {
+    const activeTheme = root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
+    return activeTheme === 'dark' ? 'light' : 'dark';
+  }
 
   function syncSwitches() {
-    for (const select of switches) {
-      select.value = root.dataset.theme ?? 'system';
+    const nextTheme = getNextTheme();
+    const label = nextTheme === 'light' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+
+    for (const button of switches) {
+      button.dataset.nextTheme = nextTheme;
+      button.setAttribute('aria-label', label);
     }
   }
 
   syncSwitches();
+  systemTheme.addEventListener('change', syncSwitches);
 
-  for (const select of switches) {
-    select.disabled = false;
-    select.addEventListener('change', () => {
-      const theme = select.value;
-
-      if (theme === 'light' || theme === 'dark') {
-        root.dataset.theme = theme;
-      } else {
-        delete root.dataset.theme;
-      }
-
+  for (const button of switches) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const theme = getNextTheme();
+      root.dataset.theme = theme;
       syncSwitches();
 
       try {
-        if (root.dataset.theme) {
-          localStorage.setItem(themeStorageKey, root.dataset.theme);
-        } else {
-          localStorage.removeItem(themeStorageKey);
-        }
+        localStorage.setItem(themeStorageKey, theme);
       } catch {
         // La elección sigue activa en la página aunque no se pueda guardar.
       }
     });
   }
 </script>
+
+<style>
+  .theme-switcher:disabled {
+    visibility: hidden;
+  }
+
+  [data-next-theme="light"] .moon,
+  [data-next-theme="dark"] .sun {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .theme-switcher:hover {
+      background-color: var(--color-background);
+      border-color: var(--color-foreground);
+    }
+  }
+</style>
