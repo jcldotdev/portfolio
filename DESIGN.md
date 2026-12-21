@@ -18,19 +18,19 @@ Portfolio profesional de Javier Cabrera Linares, estudiante de 2.º de Desarroll
 Orden de la página principal:
 
 1. Header discreto: navegación por secciones y selector de tema.
-2. Hero: presentación, retrato ilustrado, escultura digital y teclas de tecnologías.
-3. Proyectos: GymBook destacado a ancho completo; el resto en parejas cuando hay espacio.
-4. Trayectoria: formación y experiencia reales, sin mostrar fechas.
+2. Hero: retrato, nombre y subtítulo centrados, con las teclas de tecnologías debajo.
+3. Proyectos: portada de GymBook a ancho completo con título, descripción y tecnologías debajo. El resto en parejas cuando hay espacio.
+4. Trayectoria: próxima etapa profesional, formación y experiencia reales, sin mostrar fechas.
 5. Sobre mí: perfil profesional e intereses.
 6. Contacto: LinkedIn y GitHub; otros canales solo con confirmación.
 
 La navegación debe funcionar sin esperar a animaciones. Cada proyecto podrá abrir una página de detalle con más información, capturas, código y demo cuando exista. No crear botones o enlaces que simulen destinos inexistentes.
 
-Idioma inicial: español. No introducir bilingüismo hasta que se decida. Utilizar «Desarrollo de aplicaciones web» en el subtítulo de presentación; no atribuir experiencia profesional como desarrollador que aún no se tiene.
+Idioma inicial: español, con «Web Developer» como subtítulo de presentación. La experiencia profesional se describe según la trayectoria real.
 
 ## 3. Identidad visual
 
-Estética minimalista, tecnológica, monocromática y editorial. El retrato, las partículas y los textos no deben competir. Las portadas de proyectos y los logotipos de tecnologías aportan color.
+Estética minimalista, tecnológica, monocromática y editorial. El retrato y los textos mantienen una jerarquía clara. Las portadas de proyectos y los logotipos de tecnologías aportan color.
 
 ### Tokens de tema
 
@@ -53,7 +53,9 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato, las
 - Contenedor de contenido centrado con ancho máximo orientativo de 1200–1280 px. La composición del hero se ajustará de manera independiente si es necesario.
 - Responsive fluido: dos columnas de proyectos en escritorio y una por debajo de aproximadamente 1000 px; fijar el punto exacto tras comprobar legibilidad y capturas. No crear scroll horizontal de página ni forzar una altura de pantalla que recorte contenidos.
 
-## 4. Hero — tres elementos coordinados
+## 4. Hero centrado
+
+El retrato ocupa un único espacio visual centrado, sobre el nombre y el subtítulo «Web Developer». El nombre utiliza un tamaño moderado y puede ocupar dos líneas en móvil. El fondo del hero lleva estrellas estáticas y discretas, con contraste suficiente para que el texto conserve la prioridad.
 
 ### 4.1. Retrato
 
@@ -65,7 +67,7 @@ Hasta que haya una imagen aprobada, utilizar un espacio reservado claramente ide
 
 ### 4.2. Teclas de tecnologías
 
-Teclas individuales con apariencia física, organizadas en filas en la parte inferior del hero; no simular un teclado completo. Superficie neutra, logotipos con colores propios, relieve, animación de pulsación, estados hover y focus visibles. Sin sonido por defecto.
+Teclas individuales de mayor tamaño y con apariencia física en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Las teclas seguirán siendo estáticas hasta la fase de interacción. Para esa fase se prevén superficies neutras, logotipos con colores propios, relieve, animación de pulsación y estados hover y focus visibles. Sin sonido por defecto.
 
 Cada tecla sirve de acceso directo a trabajos o formación relacionados; no es solo decoración. La persona puede continuar haciendo scroll y ver GymBook sin utilizar las teclas.
 
@@ -85,19 +87,11 @@ Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tai
 
 Si una tecnología corresponde a varios trabajos, facilitar acceso a ellos desde la misma sección sin duplicar tarjetas ni inventar contenido. La interacción exacta (ancla, lista o filtro) se concretará al implementar el componente. Las teclas tendrán nombre accesible incluso cuando solo se muestre su logotipo. El foco de teclado también activa la indicación visual. En táctil, pulsar lleva al destino sin depender del hover.
 
-### 4.3. Escultura digital reactiva
+### 4.3. Transformación opcional del retrato
 
-Elemento de impacto opcional y no intrusivo.
+La transformación del retrato mediante partículas es una mejora opcional para una fase posterior. La interacción ocuparía el mismo espacio del retrato y conservaría sus dimensiones para evitar saltos en la composición. El retrato estático seguirá disponible para movimiento reducido y como alternativa en pantallas pequeñas o equipos menos potentes.
 
-- En reposo: forma abstracta y orgánica de partículas con movimiento suave.
-- Cursor sobre la escultura: reacción sutil a la posición del puntero.
-- Hover o foco sobre una tecla: las partículas se reorganizan suavemente formando el nombre de la tecnología; opcionalmente adoptan su color. Mantener el logotipo en la tecla y el nombre legible en la animación.
-- Al retirar el foco o cursor: regresar a la forma abstracta.
-- El contenedor conserva dimensiones; las transiciones no desplazan el hero ni bloquean el scroll.
-- Probar primero partículas y, como alternativa, arte generativo mediante filamentos u ondas. Se permite combinar ambos si funciona mejor. Descartadas las piezas geométricas voluminosas.
-- Prototipos aislados antes de consolidar la implementación. Canvas 2D es el punto de partida; Three.js/WebGL solo si es necesario y se demuestra una ventaja. Mantener alternativa estática para movimiento reducido, equipos menos potentes y pantallas pequeñas.
-
-La composición exacta del hero, los tamaños y el acabado de los prototipos siguen pendientes de revisión visual. No confundir las referencias conceptuales con un diseño pixel perfect definitivo.
+Si se explora el efecto, empezar por un prototipo aislado en Canvas 2D. Evaluar Three.js o WebGL solo si aportan una ventaja demostrable. Cualquier respuesta a las teclas debe poder activarse también con el teclado y mantener legible el nombre de la tecnología.
 
 ## 5. Proyectos principales
 
@@ -111,7 +105,7 @@ Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de r
 - Documentación original: README, UML/JavaDoc y resultados históricos de pruebas; revisar y ejecutar pruebas de la versión final antes de publicar cifras.
 - Conservar backend y lógica existente, mejorar front y experiencia de uso; valorar React + TypeScript + Tailwind para la versión renovada. Despliegue real y Docker cuando proceda.
 - Mostrar problema, funcionalidades, decisiones de arquitectura, código, capturas y demo real si se consigue alojar.
-- Una fila completa; tratamiento destacado, sin hacer crecer indefinidamente la portada en pantallas grandes.
+- Portada a ancho completo con altura acotada en pantallas grandes. El título, la descripción y las tecnologías se muestran debajo.
 
 ### 5.2. STEM Farm
 
@@ -151,14 +145,16 @@ Las portadas de los trabajos pueden tener colores propios. Usar capturas reales 
 
 ## 6. Trayectoria y contenido personal
 
-Línea vertical con tarjetas alternadas en escritorio y una columna legible en pantallas pequeñas, inspirada en la estructura de la referencia. Sin fechas visibles. Orden reciente a antiguo; diferenciar formación de empleo.
+Línea vertical con tarjetas alternadas en escritorio y una columna legible en pantallas pequeñas. La primera tarjeta presenta la próxima etapa con un borde discontinuo. Las entradas de formación y empleo se ordenan de la más reciente a la más antigua, sin fechas visibles.
 
-- **2.º DAW — Escuela Arte Granada.** Actualmente cursando: PHP, PDO, Laravel, Bootstrap, Tailwind, WordPress, Docker y despliegue.
-- **1.º DAW — Escuela STEM Granada.** Java, HTML, CSS, JavaScript, POO, SQL, Git, Spring Boot y REST; proyecto GymBook.
+- **Próxima etapa — ¿Tu empresa?** Busco incorporarme a un equipo de desarrollo en el que aplicar mis conocimientos y seguir creciendo profesionalmente.
+- **Desarrollo de Aplicaciones Web — formación en curso.** Una sola entrada para ambos cursos. En 2.º, Escuela Arte Granada, con PHP, PDO, Laravel, Bootstrap, Tailwind, WordPress, Docker y despliegue. En 1.º, Escuela STEM Granada, con Java, HTML, CSS, JavaScript, POO, SQL, Git y la API REST de GymBook con Spring Boot.
 - **Administrativo — Centro Residencial de Mayores EntreÁlamos.** Gestión administrativa, contable y documental, facturación, procesos internos y atención al cliente.
 - **Grado en Economía — Universidad de Granada.** Formación universitaria y capacidad analítica.
 
-Sobre mí: experiencia profesional previa, formación en Economía y DAW, Cambridge C1 Advanced y AWS Academy Cloud Foundations. Mantener las afirmaciones ajustadas al CV. No presentar cursos como experiencia laboral. Enlaces: https://github.com/jcldotdev y perfil de LinkedIn pendiente de confirmar antes de publicar. No incluir teléfono ni descarga del CV.
+Sobre mí incluye la experiencia profesional previa, la formación en Economía y DAW y la formación AWS Academy Cloud Foundations. «Inglés — C1 Advanced (Cambridge)» se destaca visualmente. Mantener las afirmaciones ajustadas al CV. No presentar cursos como experiencia laboral.
+
+El pie de página muestra «jcldotdev» como enlace a https://github.com/jcldotdev. El perfil de LinkedIn queda pendiente de confirmar antes de publicar. No incluir teléfono ni descarga del CV.
 
 ## 7. Movimiento, accesibilidad y rendimiento
 
@@ -187,7 +183,7 @@ Entorno del titular: Linux Mint 22.3, Node 24 mediante NVM, npm 11, VS Code con 
 
 1. Repositorio, documentación, Astro/TypeScript/Tailwind y comprobación de compilación.
 2. Tokens de tema, estructura, navegación, diseño responsive y contenido base con espacios reservados.
-3. Prototipos aislados de teclas/partículas y arte generativo, elección por revisión real; hero y retrato.
+3. Hero, retrato y prototipos de teclas. La transformación del retrato mediante partículas se puede explorar como mejora opcional.
 4. Presentación de GymBook, mejora del proyecto y demo cuando corresponda.
 5. STEM Farm, Cine, R&M Wiki y galería frontend. Trayectoria y contacto.
 6. Transiciones, accesibilidad, rendimiento, enlaces, SEO, revisión de privacidad y despliegue.

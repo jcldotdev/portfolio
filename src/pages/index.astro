@@ -6,8 +6,9 @@ import Timeline from '../components/Timeline.astro';
 import { projects } from '../data/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const githubUrl = 'https://github.com/jcldotdev';
 const profiles = [
-  { name: 'GitHub', url: 'https://github.com/jcldotdev' },
+  { name: 'GitHub', url: githubUrl },
   // Añadir LinkedIn aquí cuando se confirme el perfil.
 ];
 ---
@@ -65,10 +66,10 @@ const profiles = [
             Centro Residencial de Mayores EntreÁlamos. Allí me ocupé de la facturación,
             la gestión documental y la atención al cliente.
           </p>
-          <p class="text-subtitle">
-            Tengo la certificación de inglés Cambridge C1 Advanced y formación en
-            computación en la nube con AWS Academy Cloud Foundations.
-          </p>
+          <div class="border-l-2 border-muted pl-4">
+            <p class="font-bold">Inglés — C1 Advanced (Cambridge)</p>
+            <p class="mt-1 text-subtitle">Formación en computación en la nube con AWS Academy Cloud Foundations.</p>
+          </div>
         </div>
       </section>
 
@@ -90,7 +91,7 @@ const profiles = [
     </main>
 
     <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-sm">
-      <p class="text-muted">Javier Cabrera Linares</p>
+      <a href={githubUrl} class="font-semibold text-muted underline">jcldotdev</a>
       <a class="font-semibold" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </div>

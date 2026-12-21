@@ -9,14 +9,12 @@ const { project } = Astro.props;
 ---
 
 <article class:list={[
-  'grid overflow-hidden rounded-panel border border-line bg-surface',
-  project.featured ? 'lg:col-span-2 lg:grid-cols-[2fr_3fr]' : 'grid-rows-[auto_1fr]',
+  'grid grid-rows-[auto_1fr] overflow-hidden rounded-panel border border-line bg-surface',
+  project.featured && 'lg:col-span-2',
 ]}>
   <div class:list={[
     'preview flex min-h-[min(52vw,21rem)] flex-col items-center justify-center gap-3 border-b border-line text-muted',
-    project.featured
-      ? 'lg:order-last lg:min-h-[min(32vw,25rem)] lg:border-b-0 lg:border-l'
-      : 'lg:min-h-[min(26vw,20rem)]',
+    project.featured ? 'lg:min-h-[min(32vw,25rem)]' : 'lg:min-h-[min(26vw,20rem)]',
   ]}>
     <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
       <rect x="3" y="5" width="26" height="22" rx="3" />
@@ -25,7 +23,7 @@ const { project } = Astro.props;
     </svg>
     <span class="font-mono text-xs">Captura pendiente</span>
   </div>
-  <div class:list={['flex flex-col p-6 sm:p-8', project.featured && 'lg:justify-center xl:p-12']}>
+  <div class:list={['flex flex-col p-6 sm:p-8', project.featured && 'xl:p-10']}>
     <h3 class:list={['font-bold tracking-tight', project.featured ? 'text-4xl' : 'text-2xl']}>
       {project.title}
     </h3>

@@ -1,15 +1,15 @@
 export const trajectory = [
   {
-    category: 'Formación en curso',
-    title: '2.º de DAW',
-    organization: 'Escuela Arte Granada',
-    description: 'Desarrollo con PHP, PDO y Laravel, diseño con Bootstrap y Tailwind, WordPress, Docker y despliegue.',
+    category: 'Próxima etapa',
+    title: '¿Tu empresa?',
+    description: 'Busco incorporarme a un equipo de desarrollo en el que aplicar mis conocimientos y seguir creciendo profesionalmente.',
+    upcoming: true,
   },
   {
-    category: 'Formación',
-    title: '1.º de DAW',
-    organization: 'Escuela STEM Granada',
-    description: 'Java, HTML, CSS, JavaScript, programación orientada a objetos, SQL y Git. Desarrollo de la API REST de GymBook con Spring Boot.',
+    category: 'Formación en curso',
+    title: 'Desarrollo de Aplicaciones Web',
+    organization: '2.º en Escuela Arte Granada · 1.º en Escuela STEM Granada',
+    description: 'En 2.º, PHP, PDO, Laravel, Bootstrap, Tailwind, WordPress, Docker y despliegue. En 1.º, Java, HTML, CSS, JavaScript, POO, SQL, Git y la API REST de GymBook con Spring Boot.',
   },
   {
     category: 'Experiencia laboral',
