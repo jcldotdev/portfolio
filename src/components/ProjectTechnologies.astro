@@ -1,0 +1,16 @@
+---
+interface Props {
+  technologies: string[];
+}
+
+const { technologies } = Astro.props;
+---
+
+<ul aria-label="Tecnologías utilizadas" role="list" class="inline-flex flex-wrap gap-x-2 gap-y-1 font-mono text-sm text-muted">
+  {technologies.map((technology, index) => (
+    <li>
+      {technology.replaceAll(' ', '\u00a0')}
+      {index < technologies.length - 1 && <span aria-hidden="true" class="pl-2">·</span>}
+    </li>
+  ))}
+</ul>

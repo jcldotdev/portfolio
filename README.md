@@ -46,3 +46,15 @@ Repite estas comprobaciones en la portada con `npm run dev` y después con
    conservar el color de HTML hasta pulsar «Ver todos los proyectos».
 4. Comprueba ambos temas y la preferencia del sistema. Con movimiento
    reducido, el botón de pausa queda deshabilitado y el color sigue activo.
+
+## Fichas de proyectos
+
+Edita `src/data/projects.ts` para actualizar el listado y el detalle juntos.
+Los identificadores `proyecto-...` son también los anclajes de la portada.
+Astro usa el texto que sigue al prefijo para generar cada ruta de detalle.
+
+Para incorporar capturas reales, impórtalas desde `src/assets/` y añade
+`cover` para la portada o `gallery` para las capturas adicionales. Cada imagen
+incluye el archivo importado en `src` y una descripción en `alt`. Las fichas
+también admiten `context`, `features` y `technicalNotes`. Añade `repository`
+y `demo` una vez comprobados sus enlaces.

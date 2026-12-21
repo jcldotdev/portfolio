@@ -24,7 +24,7 @@ Orden de la página principal:
 5. Sobre mí: perfil profesional e intereses.
 6. Contacto: LinkedIn y GitHub; otros canales solo con confirmación.
 
-La navegación debe funcionar sin esperar a animaciones. Cada proyecto podrá abrir una página de detalle con más información, capturas, código y demo cuando exista. No crear botones o enlaces que simulen destinos inexistentes.
+La navegación debe funcionar sin esperar a animaciones. Cada proyecto tiene una página de detalle con contenido confirmado y espacio para añadir capturas, código y demo cuando estén disponibles.
 
 Idioma inicial: español, con «Web Developer» como subtítulo de presentación. La experiencia profesional se describe según la trayectoria real.
 
@@ -104,6 +104,14 @@ La densidad se calcula por el área visible, aproximadamente una estrella por ca
 ## 5. Proyectos principales
 
 El orden normal de lectura prioriza GymBook sobre los demás. No inflar el número de proyectos para completar una cuadrícula.
+
+Todas las tarjetas tendrán obligatoriamente una portada visual en la versión definitiva. La portada va encima del nombre, la descripción, las tecnologías y el enlace al detalle, integrada en el borde y las esquinas de la tarjeta. GymBook ocupa todo el ancho y usa un marco panorámico de 21:9 con un máximo de 25 rem de alto. Las demás tarjetas usan un marco de 16:9 y se disponen en dos columnas a partir de 64 rem y en una por debajo.
+
+Las portadas conservan sus colores originales y son la fuente principal de color de la sección. Durante el desarrollo, cada tarjeta que aún carezca de imagen mantiene su marco con el rótulo «Captura pendiente». Las superficies opacas mantienen el texto legible sobre la constelación en ambos temas. Al pasar por el enlace se refuerza el borde y se desplaza ligeramente la flecha. Con movimiento reducido se conserva el cambio de borde sin transición.
+
+Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
+
+Queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. También queda pendiente completar las fichas a medida que se revisen las entregas originales.
 
 ### 5.1. GymBook — destacado
 
@@ -190,9 +198,9 @@ Entorno del titular: Linux Mint 22.3, Node 24 mediante NVM, npm 11, VS Code con 
 
 1. Repositorio, documentación, Astro/TypeScript/Tailwind y comprobación de compilación.
 2. Tokens de tema, estructura, navegación, diseño responsive y contenido base con espacios reservados.
-3. Hero lateral, retrato circular estático, teclas y constelación global reactiva.
-4. Presentación de GymBook, mejora del proyecto y demo cuando corresponda.
-5. STEM Farm, Cine, R&M Wiki y galería frontend. Trayectoria y contacto.
+3. Hero lateral, retrato circular estático, teclas y constelación global reactiva. Cabecera y hero cerrados provisionalmente hasta la revisión visual final.
+4. Cuadrícula de proyectos, GymBook destacado y plantilla estática de fichas.
+5. Capturas y ampliación de las fichas. Mejoras de los proyectos originales y demos cuando corresponda. Trayectoria y contacto.
 6. Transiciones, accesibilidad, rendimiento, enlaces, SEO, revisión de privacidad y despliegue.
 7. Incorporar el proyecto final de 2.º DAW y futuras actualizaciones.
 
