@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import GitHub from '../assets/github.svg';
 import LinkedIn from '../assets/linkedin.svg';
-import portrait from '../assets/technologies/portrait.png';
+import portrait from '../assets/technologies/avatar-tinta.png';
+import whitePortrait from '../assets/technologies/avatar-tinta-blanco.png';
 import TechnologyKeys from './TechnologyKeys.astro';
 
 interface Props {
@@ -12,20 +13,26 @@ interface Props {
 const { githubUrl } = Astro.props;
 const linkedinUrl = 'https://www.linkedin.com/in/javier-cabrera-linares-36732a428/';
 const portraitSize = 'clamp(9.5rem, 13vw, 11rem)';
+const portraits = [
+  { src: portrait, theme: 'light' },
+  { src: whitePortrait, theme: 'dark' },
+];
 ---
 
 <div class="hero text-center">
   <div class="hero-intro">
-    <Image
-      class="portrait"
-      src={portrait}
-      alt="Retrato ilustrado en escala de grises de Javier Cabrera Linares"
-      format="webp"
-      width={248}
-      widths={[248, 496, 744]}
-      sizes={`calc(${portraitSize} * ${portrait.width / portrait.height})`}
-      priority
-    />
+    {portraits.map(({ src, theme }) => (
+      <Image
+        class:list={['portrait', `portrait-${theme}`]}
+        src={src}
+        alt="Retrato artístico de Javier Cabrera Linares en tinta y partículas"
+        format="webp"
+        width={352}
+        widths={[176, 352, 528]}
+        sizes={portraitSize}
+        priority
+      />
+    ))}
 
     <div>
       <div class="profiles">
@@ -64,7 +71,25 @@ const portraitSize = 'clamp(9.5rem, 13vw, 11rem)';
     height: var(--portraitSize);
     border-radius: 50%;
     object-fit: cover;
-    background-color: var(--color-line);
+  }
+
+  .portrait-dark,
+  :global(:root[data-theme="dark"]) .portrait-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .portrait-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .portrait-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme])) .portrait-dark {
+      display: block;
+    }
   }
 
   .profiles {

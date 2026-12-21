@@ -1,4 +1,7 @@
 import type { ImageMetadata } from 'astro';
+import gymbookLibrary from '../assets/projects/gymbook/biblioteca-gymbook.png';
+import gymbookCatalog from '../assets/projects/gymbook/catalogo.png';
+import gymbookRoutine from '../assets/projects/gymbook/detalle.png';
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -18,6 +21,7 @@ export interface Project {
   features?: string[];
   technicalNotes?: string[];
   repository?: string;
+  repositoryLabel?: string;
   demo?: string;
 }
 
@@ -29,15 +33,36 @@ export const projects: Project[] = [
   {
     id: 'proyecto-gymbook',
     title: 'GymBook',
-    description: 'Aplicación web para consultar y gestionar rutinas de entrenamiento.',
-    technologies: ['Java', 'Spring Boot', 'JPA', 'JavaScript'],
-    relatedTechnologies: ['SQL'],
+    description: 'Biblioteca de rutinas y catálogo de ejercicios con una nueva interfaz en React conectada a la API de Spring Boot del proyecto académico.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Java', 'Spring Boot', 'JPA'],
+    relatedTechnologies: ['SQL', 'JavaScript'],
     featured: true,
-    context: 'Proyecto final de 1.º de DAW. Desarrollé la interfaz web y la API REST.',
-    technicalNotes: [
-      'Organicé el backend por capas y utilicé JPA para la persistencia relacional.',
-      'La versión académica utiliza HTML, CSS y JavaScript modular en la interfaz.',
+    cover: {
+      src: gymbookLibrary,
+      alt: 'Logotipo naranja y título GYMBOOK sobre la biblioteca de rutinas, con buscador, filtro por días y tarjetas',
+    },
+    gallery: [
+      {
+        src: gymbookRoutine,
+        alt: 'Rutina Torso/Pierna con selector de días y ejercicios del primer día',
+      },
+      {
+        src: gymbookCatalog,
+        alt: 'Catálogo de ejercicios con filtros de grupo muscular, tipo y dificultad',
+      },
     ],
+    context: 'GymBook nació como mi proyecto final de 1.º de DAW, con una interfaz en HTML, CSS y JavaScript y una API REST. La primera versión modernizada se centra en consultar rutinas y ejercicios.',
+    features: [
+      'Buscar rutinas por nombre, objetivo o autor, filtrar por días y alternar entre tarjetas y lista.',
+      'Elegir un día de entrenamiento y desplegar las descripciones de sus ejercicios.',
+      'Buscar ejercicios y combinar los filtros de grupo muscular, tipo y dificultad.',
+    ],
+    technicalNotes: [
+      'El cliente en TypeScript consulta la API REST mediante Fetch. Spring Boot conserva la arquitectura por capas y JPA para la persistencia.',
+      'La nueva interfaz realiza consultas de solo lectura y guarda los controles de la biblioteca en la URL para recuperarlos al volver del detalle.',
+    ],
+    repository: 'https://github.com/jcldotdev/gymbook',
+    repositoryLabel: 'Ver código de la versión académica',
   },
   {
     id: 'proyecto-stem-farm',

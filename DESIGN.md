@@ -63,7 +63,9 @@ Por debajo de 48 rem la presentación se apila y centra, con el retrato encima d
 
 ### 4.1. Retrato
 
-La ilustración personal posterizada en escala de grises permanece estática dentro de un círculo de 152 a 176 px de diámetro. El fondo neutro usa el token de borde de cada tema. El recorte centrado con `object-fit: cover` aprovecha la transparencia del original y da prioridad al rostro sin deformarlo. Astro genera versiones WebP de varios tamaños a partir de `src/assets/technologies/portrait.png` y respeta su proporción. Se descartan las líneas faciales decorativas y la transformación del retrato mediante partículas.
+El retrato artístico de tinta y partículas usa `src/assets/technologies/avatar-tinta.png` con fondo antracita en el tema claro y `src/assets/technologies/avatar-tinta-blanco.png` con fondo blanco en el oscuro. Las dos imágenes se muestran con sus colores originales según el tema seleccionado o la preferencia del sistema. Comparten posición, tamaño de 152 a 176 px de diámetro, recorte circular centrado y transparencia exterior. Astro genera variantes WebP de 176, 352 y 528 px para cada imagen.
+
+El retrato permanece estático y las teclas no lo modifican. El retrato anterior, `src/assets/technologies/portrait.png`, se conserva hasta que se valide el cambio.
 
 ### 4.2. Teclas de tecnologías
 
@@ -82,7 +84,8 @@ Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tai
 | Java | GymBook y Cine |
 | Spring Boot | GymBook |
 | SQL | Cine (SQL directo) y GymBook (persistencia relacional mediante JPA) |
-| Bootstrap/Tailwind | Frontend Gallery |
+| Bootstrap | Frontend Gallery |
+| Tailwind | Frontend Gallery y el frontend modernizado de GymBook |
 | PHP/Laravel | Trayectoria y formación de 2.º; proyecto final cuando exista |
 | WordPress | Formación de 2.º; sin aplicación independiente |
 | Docker/Git | Trayectoria y evidencias reales de despliegue/control de versiones cuando estén disponibles |
@@ -111,7 +114,7 @@ Las portadas conservan sus colores originales y son la fuente principal de color
 
 Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
 
-Queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. También queda pendiente completar las fichas a medida que se revisen las entregas originales.
+Para los demás proyectos queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. Las fichas se completarán a medida que se revisen las entregas originales.
 
 ### 5.1. GymBook — destacado
 
@@ -119,9 +122,9 @@ Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de r
 
 - Original: Java, Spring Boot, REST, JPA/Hibernate, H2/MySQL según configuración, HTML/CSS/JavaScript modular; arquitectura por capas y pruebas. Entidades: Deportista, Rutina, DíaRutina, Ejercicio, GrupoMuscular.
 - Documentación original: README, UML/JavaDoc y resultados históricos de pruebas; revisar y ejecutar pruebas de la versión final antes de publicar cifras.
-- Conservar backend y lógica existente, mejorar front y experiencia de uso; valorar React + TypeScript + Tailwind para la versión renovada. Despliegue real y Docker cuando proceda.
-- Mostrar problema, funcionalidades, decisiones de arquitectura, código, capturas y demo real si se consigue alojar.
-- Portada a ancho completo con altura acotada en pantallas grandes. El título, la descripción y las tecnologías se muestran debajo.
+- Primera modernización: frontend en React, TypeScript, Vite y Tailwind CSS que reutiliza la API REST de Java y Spring Boot. La interfaz nueva ofrece consultas de solo lectura en la biblioteca de rutinas, el detalle por días y el catálogo de ejercicios.
+- La tarjeta destacada usa un recorte panorámico de la captura de la biblioteca. La ficha muestra las tres vistas en capturas completas de escritorio. Astro sirve variantes WebP y conserva el color de la interfaz.
+- El enlace público lleva al código de la versión académica. La edición en la interfaz modernizada y su demo pública quedan pendientes.
 
 ### 5.2. STEM Farm
 

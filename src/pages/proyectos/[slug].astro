@@ -40,7 +40,11 @@ const backHref = `${base}/#${project.id}`;
           <ProjectTechnologies technologies={project.technologies} />
           {(project.repository || project.demo) && (
             <div class="flex flex-wrap gap-x-6 text-sm font-bold underline-offset-4">
-              {project.repository && <a class="inline-flex min-h-11 items-center underline" href={project.repository}>Ver repositorio</a>}
+              {project.repository && (
+                <a class="inline-flex min-h-11 items-center underline" href={project.repository}>
+                  {project.repositoryLabel ?? 'Ver repositorio'}
+                </a>
+              )}
               {project.demo && <a class="inline-flex min-h-11 items-center underline" href={project.demo}>Abrir demo</a>}
             </div>
           )}
