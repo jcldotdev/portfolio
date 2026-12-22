@@ -22,7 +22,7 @@ const sizes = project.featured
   <div class:list={[
     'cover relative overflow-hidden rounded-t-panel border-b border-line bg-background',
     project.featured ? 'featured-cover aspect-[21/9] max-h-100' : 'aspect-video',
-  ]}>
+  ]} style={project.coverPosition ? { '--cover-position': project.coverPosition } : undefined}>
     {project.cover ? (
       <ProjectScreenshot image={project.cover} sizes={sizes} />
     ) : (
@@ -59,6 +59,7 @@ const sizes = project.featured
     inset: 0;
     height: 100%;
     object-fit: cover;
+    object-position: var(--cover-position, center);
   }
 
   .featured-cover :global(img) {

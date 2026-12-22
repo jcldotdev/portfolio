@@ -9,10 +9,15 @@ import cineListings from '../assets/projects/cine/cartelera-escritorio.png';
 import cineBooking from '../assets/projects/cine/reserva-escritorio.png';
 import rmWikiCatalog from '../assets/projects/rm-wiki/catalogo-escritorio.png';
 import rmWikiCharacter from '../assets/projects/rm-wiki/ficha-escritorio.png';
+import frontendGalleryCover from '../assets/projects/frontend-gallery/portada.webp';
+import barlovento from '../assets/projects/frontend-gallery/barlovento-tarjeta.webp';
+import nomadaCoworking from '../assets/projects/frontend-gallery/nomada-coworking-tarjeta.webp';
+import biciclo from '../assets/projects/frontend-gallery/biciclo-tarjeta.webp';
 
 export interface ProjectImage {
   src: ImageMetadata;
   alt: string;
+  caption?: string;
 }
 
 export interface Project {
@@ -23,6 +28,7 @@ export interface Project {
   relatedTechnologies?: string[];
   featured?: boolean;
   cover?: ProjectImage;
+  coverPosition?: string;
   gallery?: ProjectImage[];
   context?: string;
   features?: string[];
@@ -162,10 +168,37 @@ export const projects: Project[] = [
   {
     id: 'proyecto-frontend-gallery',
     title: 'Frontend Gallery',
-    description: 'Selección de ejercicios de maquetación que muestra mi evolución desde el CSS nativo hasta el uso de Bootstrap y Tailwind.',
-    technologies: ['HTML', 'CSS', 'Bootstrap', 'Tailwind CSS'],
-    technicalNotes: [
-      'Los ejercicios exploran la maquetación adaptable con Flexbox y Grid.',
+    description: 'Colección de siete maquetaciones responsive que muestra mi evolución con CSS nativo, CSS Grid, Bootstrap y Tailwind CSS.',
+    technologies: ['HTML', 'CSS', 'CSS Grid', 'Bootstrap', 'Tailwind CSS'],
+    cover: {
+      src: frontendGalleryCover,
+      alt: 'Portada de Frontend Gallery con Zenit destacado, los filtros por tecnología y la primera fila de proyectos',
+    },
+    coverPosition: 'center top',
+    gallery: [
+      {
+        src: barlovento,
+        alt: 'Catálogo de mobiliario de Barlovento con piezas distribuidas en una cuadrícula',
+        caption: 'Barlovento — CSS nativo y CSS Grid',
+      },
+      {
+        src: nomadaCoworking,
+        alt: 'Página de Nómada Coworking con una presentación en dos columnas y tarjetas de ventajas',
+        caption: 'Nómada Coworking — Bootstrap y CSS propio',
+      },
+      {
+        src: biciclo,
+        alt: 'Página del taller Biciclo con una ilustración de bicicleta y una cuadrícula de servicios',
+        caption: 'Biciclo — Tailwind CSS',
+      },
     ],
+    context: 'Las siete páginas parten de prácticas y entregas de maquetación. La galería las reúne en un solo proyecto y permite explorarlas por tecnología.',
+    technicalNotes: [
+      'CSS nativo en Horno Real y Barlovento. Barlovento usa CSS Grid para distribuir el catálogo de productos.',
+      'Bootstrap y CSS propio en Vivero Brote y Nómada Coworking. En Nómada, la rejilla de Bootstrap organiza la presentación y las tarjetas.',
+      'Tailwind CSS en Biciclo, Zenit y Brote. Biciclo usa utilidades responsive para adaptar la presentación y la cuadrícula de servicios.',
+    ],
+    repository: 'https://github.com/jcldotdev/frontend-gallery',
+    demo: 'https://jcldotdev.github.io/frontend-gallery/',
   },
 ];

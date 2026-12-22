@@ -114,8 +114,6 @@ Las portadas conservan sus colores originales y son la fuente principal de color
 
 Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
 
-Para Frontend Gallery queda pendiente incorporar una portada y una galería con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a los trabajos antes de añadirlos.
-
 ### 5.1. GymBook — destacado
 
 Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de rutinas de entrenamiento.
@@ -153,9 +151,9 @@ La edición modernizada amplía la entrega académica con un catálogo y fichas 
 
 ### 5.5. Frontend Gallery
 
-Galería agrupada de maquetaciones para mostrar la progresión sin elevar cada ejercicio a proyecto principal. CSS nativo, responsive, flex/grid, Bootstrap y Tailwind. Selección inicial a revisar visualmente: Gymastica y Barlovento (CSS nativo), Vivero Brote (Bootstrap), Biciclo y Nimbo (Tailwind); Navidad Mágica u Horno Real solo si mejoran la selección. Horno Real no incluye las transiciones que quedaron sin realizar en la entrega. No duplicar R&M Wiki dentro de esta galería.
+La galería reúne siete maquetaciones responsive de origen académico en un único proyecto. Horno Real y Barlovento usan CSS nativo, con CSS Grid en el catálogo de Barlovento. Vivero Brote y Nómada Coworking usan Bootstrap y CSS propio. Biciclo, Zenit y Brote usan Tailwind CSS.
 
-Las portadas de los trabajos pueden tener colores propios. Usar capturas reales de los trabajos definitivos y el mismo sistema visual de encuadre, tamaño, título, descripción breve y enlaces. No publicar imágenes conceptuales como si fueran capturas.
+La tarjeta usa la portada original de Frontend Gallery, con el recorte 16:9 alineado arriba para conservar el encabezado. La ficha muestra la portada completa y tres capturas con su tecnología indicada al pie. Los ejemplos son Barlovento para CSS Grid, Nómada Coworking para Bootstrap y Biciclo para Tailwind CSS. La demo pública permite recorrer las siete maquetaciones y el repositorio contiene el código y los créditos de los recursos.
 
 ### 5.6. Futuras incorporaciones y reservas
 

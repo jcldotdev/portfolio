@@ -84,9 +84,14 @@ const backHref = `${base}/#${project.id}`;
             <h2 class="text-2xl font-bold tracking-tight">Capturas</h2>
             <div class="grid items-start gap-6 md:grid-cols-2">
               {project.gallery.map(image => (
-                <div class="overflow-hidden rounded-panel border border-line bg-surface">
+                <figure class="overflow-hidden rounded-panel border border-line bg-surface">
                   <ProjectScreenshot image={image} sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 94vw" />
-                </div>
+                  {image.caption && (
+                    <figcaption class="border-t border-line px-4 py-3 text-sm text-subtitle">
+                      {image.caption}
+                    </figcaption>
+                  )}
+                </figure>
               ))}
             </div>
           </section>
