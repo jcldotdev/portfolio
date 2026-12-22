@@ -24,23 +24,21 @@ npm run preview
 
 ## Compilación para GitHub Pages
 
-El [workflow de Pages](.github/workflows/pages.yml) consulta el origen y la
-subruta en GitHub Pages y los pasa a Astro como `--site` y `--base`. En el
-repositorio `jcldotdev/portfolio`, la URL inicial prevista es
-`https://jcldotdev.github.io/portfolio/`. Puedes reproducir esa compilación
-en local.
+El portfolio se sirve en `https://jclweb.dev/`. `astro.config.mjs` fija ese
+origen y la base `/`. El [workflow de Pages](.github/workflows/pages.yml)
+ejecuta la misma compilación que en local y usa esos valores directamente.
 
 ```sh
-npm run build -- --site https://jcldotdev.github.io --base /portfolio/
-npm run preview -- --base /portfolio/
+npm run build
+npm run preview
 ```
 
-Abre `/portfolio/` en la URL de `preview`. El directorio `dist/` contiene
+Abre la raíz de la URL de `preview`. El directorio `dist/` contiene
 las páginas, los recursos y los avisos de licencia, y queda fuera de Git.
 Las URL canónicas y los metadatos de redes sociales usan el origen y la
 subruta de la compilación.
 
-### Primera publicación
+### Publicar una actualización
 
 1. Revisa los puntos de [Antes de publicar](#antes-de-publicar).
 2. En el repositorio de GitHub, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions**.
@@ -53,21 +51,12 @@ El workflow es manual. En cada ejecución instala las dependencias con
 
 ### Dominio personalizado
 
-Configura **Settings → Pages → Custom domain** y añade los registros DNS
-que indica GitHub para tu tipo de dominio. Tras verificar el dominio, activa
-**Enforce HTTPS** cuando esté disponible y vuelve a ejecutar el workflow.
-GitHub Pages proporcionará el origen del dominio y la compilación usará
-`/` como base. Las rutas y los recursos se ajustan mediante `BASE_URL`.
+**Settings → Pages → Custom domain** debe coincidir con el dominio
+`jclweb.dev`. Si cambia en el futuro, actualiza esa configuración de GitHub
+y el valor `site` en `astro.config.mjs` antes de publicar de nuevo. Mantén
+`base: '/'` mientras el sitio se sirva desde la raíz.
 La publicación con Actions prescinde de un archivo `CNAME` en el repositorio.
 [Configurar un dominio personalizado en GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
-
-Para comprobar el resultado desde la raíz en local, usa el dominio que
-corresponda en lugar de `portfolio.example`.
-
-```sh
-npm run build -- --site https://portfolio.example --base /
-npm run preview -- --base /
-```
 
 ## Muestra del sistema de diseño
 
@@ -137,8 +126,8 @@ servicios de analítica y de formularios de recogida de datos.
 
 ## Antes de publicar
 
-- Confirma la URL definitiva, revisa el perfil de LinkedIn en una sesión
-  normal y usa la compilación con la subruta correspondiente.
+- Comprueba que las URL canónicas usen `https://jclweb.dev/` y revisa el
+  perfil de LinkedIn en una sesión normal.
 - Las capturas de R&M Wiki incluyen retratos de terceros. La atribución se
   conserva en la ficha. Revisa el permiso de reutilización de esas imágenes
   antes de publicar. [Créditos de la API](https://rickandmortyapi.com/about)
