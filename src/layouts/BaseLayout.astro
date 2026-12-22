@@ -1,12 +1,22 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import '../styles/global.css';
 import { themeStorageKey } from '../utils/theme';
 
 interface Props {
   title: string;
+  description?: string;
+  socialImage?: { src: ImageMetadata; alt: string };
 }
 
-const { title } = Astro.props;
+const { title, description, socialImage } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const image = canonical && socialImage
+  ? await getImage({ src: socialImage.src, width: Math.min(socialImage.src.width, 1200), format: 'jpeg' })
+  : undefined;
+const imageUrl = image && canonical ? new URL(image.src, canonical) : undefined;
 ---
 
 <!doctype html>
@@ -15,6 +25,7 @@ const { title } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <script is:inline define:vars={{ themeStorageKey }}>
       try {
         const theme = localStorage.getItem(themeStorageKey);
@@ -28,9 +39,41 @@ const { title } = Astro.props;
       }
     </script>
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:title" content={title} />
+        {description && <meta property="og:description" content={description} />}
+        {imageUrl && socialImage && (
+          <>
+            <meta property="og:image" content={imageUrl} />
+            <meta property="og:image:alt" content={socialImage.alt} />
+            <meta name="twitter:card" content="summary_large_image" />
+          </>
+        )}
+      </>
+    )}
     <slot name="head" />
   </head>
   <body>
+    <a href="#contenido" class="skip-link rounded-control bg-surface px-4 py-2 font-semibold">Saltar al contenido</a>
     <slot />
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    inset: 1rem auto auto 1rem;
+    z-index: 20;
+    translate: 0 calc(-100% - 1.25rem);
+  }
+
+  .skip-link:focus {
+    translate: none;
+  }
+</style>

@@ -48,7 +48,7 @@ export const projects: Project[] = [
     title: 'GymBook',
     description: 'Biblioteca de rutinas y catálogo de ejercicios con una nueva interfaz en React conectada a la API de Spring Boot del proyecto académico.',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Java', 'Spring Boot', 'JPA'],
-    relatedTechnologies: ['SQL', 'JavaScript'],
+    relatedTechnologies: ['SQL', 'HTML', 'CSS', 'JavaScript'],
     featured: true,
     cover: {
       src: gymbookLibrary,
@@ -75,7 +75,6 @@ export const projects: Project[] = [
       'La nueva interfaz realiza consultas de solo lectura y guarda los controles de la biblioteca en la URL para recuperarlos al volver del detalle.',
     ],
     repository: 'https://github.com/jcldotdev/gymbook',
-    repositoryLabel: 'Ver código de la versión académica',
   },
   {
     id: 'proyecto-stem-farm',
@@ -170,6 +169,7 @@ export const projects: Project[] = [
     title: 'Frontend Gallery',
     description: 'Colección de siete maquetaciones responsive que muestra mi evolución con CSS nativo, CSS Grid, Bootstrap y Tailwind CSS.',
     technologies: ['HTML', 'CSS', 'CSS Grid', 'Bootstrap', 'Tailwind CSS'],
+    relatedTechnologies: ['JavaScript'],
     cover: {
       src: frontendGalleryCover,
       alt: 'Portada de Frontend Gallery con Zenit destacado, los filtros por tecnología y la primera fila de proyectos',

@@ -3,8 +3,8 @@ import { technologies } from '../data/technologies';
 ---
 
 <nav aria-label="Tecnologías" class="mt-10 sm:mt-14">
-  <ul class="keys mx-auto flex flex-wrap justify-center lg:grid lg:grid-cols-13">
-    {technologies.map(({ id, name, color, icon, target }) => (
+  <ul class="keys mx-auto flex flex-wrap justify-center xl:grid xl:grid-cols-16">
+    {technologies.map(({ id, name, color, icon, keyLabel, target }) => (
       <li>
         <a
           href={`#${target}`}
@@ -17,7 +17,7 @@ import { technologies } from '../data/technologies';
             <span class="keycap">
               {icon
                 ? <img src={icon} alt="" width="40" height="40" />
-                : <span class="key-text">{name}</span>}
+                : <span class="key-text">{keyLabel ?? name}</span>}
             </span>
           </span>
           <span class="key-name" aria-hidden="true">{name}</span>
@@ -44,7 +44,7 @@ import { technologies } from '../data/technologies';
     --key-gap: 0.75rem;
     column-gap: var(--key-gap);
     row-gap: 1rem;
-    max-width: calc(5 * var(--key-width) + 4 * var(--key-gap));
+    max-width: calc(4 * var(--key-width) + 3 * var(--key-gap));
     padding-bottom: 2rem;
   }
 
@@ -170,14 +170,20 @@ import { technologies } from '../data/technologies';
 
   @media (width >= 40rem) {
     .keys {
-      max-width: calc(7 * var(--key-width) + 6 * var(--key-gap));
+      max-width: calc(8 * var(--key-width) + 7 * var(--key-gap));
     }
   }
 
   @media (width >= 64rem) {
     .keys {
       --key-width: 4.5rem;
-      max-width: calc(13 * var(--key-width) + 12 * var(--key-gap));
+    }
+  }
+
+  @media (width >= 80rem) {
+    .keys {
+      --key-width: 4rem;
+      max-width: calc(16 * var(--key-width) + 15 * var(--key-gap));
     }
 
     .key {

@@ -57,7 +57,7 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato y lo
 
 ## 4. Hero
 
-La composición definitiva es lateral y compacta. El conjunto queda centrado en el contenedor. En escritorio, el retrato frontal se sitúa a la izquierda y mide aproximadamente entre 150 y 180 px de alto. A su derecha se muestran los enlaces de perfil con iconos locales y etiquetas accesibles, el nombre completo en Manrope y «Web Developer» en el mismo color que el nombre. Las 13 teclas ocupan una fila independiente a partir de 64 rem.
+La composición definitiva es lateral y compacta. El conjunto queda centrado en el contenedor. En escritorio, el retrato frontal se sitúa a la izquierda y mide aproximadamente entre 150 y 180 px de alto. A su derecha se muestran los enlaces de perfil con iconos locales y etiquetas accesibles, el nombre completo en Manrope y «Web Developer» en el mismo color que el nombre. Las 16 teclas forman una fila a partir de 80 rem, dos filas de ocho desde 40 rem y cuatro filas de hasta cuatro en pantallas más estrechas.
 
 Por debajo de 48 rem la presentación se apila y centra, con el retrato encima de los perfiles. Las teclas se reparten en filas centradas según el espacio disponible. La comparación de composiciones queda cerrada.
 
@@ -71,16 +71,16 @@ El retrato permanece estático y las teclas no lo modifican. El retrato anterior
 
 Teclas individuales con apariencia de tecla mecánica en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Cada tecla tiene una cara y una base neutras diferenciadas, con sombra hacia abajo y a la derecha. La cara se hunde al pulsarla sin afectar a la distribución y el movimiento se desactiva con la preferencia de movimiento reducido. Al pasar el cursor o enfocar con el teclado se muestra el nombre justo encima de su tecla, sin desplazar el contenido. El color de la tecnología resalta la tecla en ambos temas. El foco conserva un contorno visible. Sin sonido por defecto.
 
-Los iconos se sirven localmente y su tamaño visual se equilibra respetando sus proporciones. Java se identifica con Duke y SQL con un icono genérico de base de datos. Spring Boot y Docker se identifican con texto por las condiciones de uso de sus logotipos. Los créditos y las licencias se documentan en `public/licenses/technology-icons.txt`.
+Los iconos se sirven localmente y su tamaño visual se equilibra respetando sus proporciones. Java se identifica con Duke y SQL con un icono genérico de base de datos. Spring Boot, Docker, React, TypeScript y Astro se identifican con texto. El nombre accesible de la tecla «TS» es TypeScript. Los créditos y las licencias se documentan en `public/licenses/technology-icons.txt`.
 
 Cada tecla sirve de acceso directo a trabajos o formación relacionados; no es solo decoración. La persona puede continuar haciendo scroll y ver GymBook sin utilizar las teclas.
 
-Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tailwind, Spring Boot, Laravel, Docker, Git y WordPress. GitHub se puede representar junto a Git; no añadir tecnologías ajenas a la formación como si ya estuvieran dominadas. Las herramientas nuevas utilizadas para construir el portfolio se distinguirán de los conocimientos adquiridos durante DAW.
-
 | Tecnología | Evidencia/destino |
 | --- | --- |
-| HTML/CSS | LittleFarm, simulación web de Cine, R&M Wiki y Frontend Gallery |
-| JavaScript | LittleFarm, simulación web de Cine, R&M Wiki y front original de GymBook |
+| HTML/CSS | LittleFarm, simulación web de Cine, R&M Wiki, Frontend Gallery y el frontend original de GymBook |
+| JavaScript | LittleFarm, simulación web de Cine, R&M Wiki, interacciones de Frontend Gallery y el frontend original de GymBook |
+| React/TypeScript | Frontend modernizado de GymBook |
+| Astro | Nota técnica del propio portfolio en «Sobre mí» |
 | Java | GymBook y Cine |
 | Spring Boot | GymBook |
 | SQL | Cine (SQL directo) y GymBook (persistencia relacional mediante JPA) |
@@ -90,7 +90,7 @@ Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tai
 | WordPress | Formación de 2.º; sin aplicación independiente |
 | Docker/Git | Trayectoria y evidencias reales de despliegue/control de versiones cuando estén disponibles |
 
-Una tecla lleva al proyecto asociado o filtra la sección de proyectos por tecnología si hay varios trabajos relacionados. En la vista filtrada, «Ver todos los proyectos» recupera la lista completa. Las tecnologías pendientes de evidencia en proyectos llevan a la entrada de DAW. Cada tecla tiene nombre accesible y se activa con teclado o con un toque.
+Una tecla lleva a su evidencia o filtra la sección de proyectos por tecnología si hay varios trabajos relacionados. En la vista filtrada, «Ver todos los proyectos» recupera la lista completa. Las tecnologías sin proyecto asociado llevan a la entrada de DAW, con la excepción de Astro, que remite al propio portfolio. Cada tecla tiene nombre accesible y se activa con teclado o con un toque.
 
 ### 4.3. Constelación global de la página principal
 
@@ -122,7 +122,7 @@ Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de r
 - Documentación original: README, UML/JavaDoc y resultados históricos de pruebas; revisar y ejecutar pruebas de la versión final antes de publicar cifras.
 - Primera modernización: frontend en React, TypeScript, Vite y Tailwind CSS que reutiliza la API REST de Java y Spring Boot. La interfaz nueva ofrece consultas de solo lectura en la biblioteca de rutinas, el detalle por días y el catálogo de ejercicios.
 - La tarjeta destacada usa un recorte panorámico de la captura de la biblioteca. La ficha muestra las tres vistas en capturas completas de escritorio. Astro sirve variantes WebP y conserva el color de la interfaz.
-- El enlace público lleva al código de la versión académica. La edición en la interfaz modernizada y su demo pública quedan pendientes.
+- El repositorio público incluye el código académico y el frontend modernizado. La edición en la interfaz modernizada y su demo pública quedan pendientes.
 
 ### 5.2. LittleFarm
 
@@ -147,7 +147,7 @@ La edición modernizada amplía la entrega académica con un catálogo y fichas 
 
 - El catálogo permite buscar por nombre o ID, combinar los filtros de estado y especie y paginar. La consulta se conserva en la URL y los favoritos persisten en `localStorage`.
 - La portada reutiliza la captura de escritorio del catálogo. La página de proyecto muestra el catálogo completo y la ficha de Rick Sanchez. Incluye los enlaces a la demo pública en GitHub Pages y al repositorio.
-- El proyecto se presenta como no oficial y atribuye los datos y retratos a [The Rick and Morty API](https://rickandmortyapi.com/).
+- El proyecto se presenta como no oficial y atribuye los datos y retratos a [The Rick and Morty API](https://rickandmortyapi.com/). La API distingue su licencia de los derechos de los retratos y datos de la serie. La autorización para redistribuir las imágenes de las capturas queda pendiente de verificar.
 
 ### 5.5. Frontend Gallery
 
@@ -182,6 +182,7 @@ Contacto y el hero comparten los enlaces a GitHub y LinkedIn. El pie de página 
 - No implementar intro obligatoria, bloqueo de scroll ni carrusel horizontal forzado de proyectos. Una transición debe mejorar la experiencia, no ralentizar el acceso a la información.
 - Respetar prefers-reduced-motion; proporcionar equivalentes estáticos funcionales. No depender de hover, color o animación para comunicar información.
 - HTML semántico, contraste, foco visible, navegación por teclado, etiquetas accesibles, texto alternativo y orden de lectura coherente.
+- El primer enlace al navegar con teclado permite saltar al contenido principal. La muestra del sistema de diseño se sirve solo en desarrollo.
 - Optimizar imágenes y fuentes; animación de partículas limitada y adaptativa. Detener o reducir animaciones fuera de pantalla o cuando la pestaña está oculta. Evitar múltiples librerías para el mismo efecto.
 - Probar dispositivos, temas y navegación con y sin animación.
 
@@ -212,7 +213,7 @@ Antes de publicar se deben sustituir espacios reservados y verificar que proyect
 
 ## 10. Mejoras visuales pendientes
 
-- Diseñar un logotipo personal JCL y su favicon.
+- El favicon usa una versión compacta de la marca JCL. Queda pendiente desarrollar el logotipo personal definitivo.
 - Diferenciar sutilmente las secciones.
 - Incorporar animaciones de entrada durante el scroll.
 - Realizar una revisión estética global cuando estén incorporados los proyectos reales.

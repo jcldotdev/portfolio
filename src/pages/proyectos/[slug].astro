@@ -21,8 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const backHref = `${base}/#${project.id}`;
 ---
 
-<BaseLayout title={`${project.title} · Javier Cabrera Linares`}>
-  <meta slot="head" name="description" content={project.description} />
+<BaseLayout title={`${project.title} · Javier Cabrera Linares`} description={project.description} socialImage={project.cover}>
 
   <div class="mx-auto max-w-content px-gutter">
     <header class="flex items-center justify-between gap-4 border-b border-line py-4">
@@ -32,7 +31,7 @@ const backHref = `${base}/#${project.id}`;
       <ThemeSwitcher />
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
       <article class="space-y-10 py-section">
         <div class="space-y-4">
           <h1 class="text-title font-bold tracking-tight">{project.title}</h1>

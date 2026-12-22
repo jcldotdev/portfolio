@@ -1,5 +1,6 @@
 ---
 import Constellation from '../components/Constellation.astro';
+import portfolioCover from '../assets/projects/gymbook/biblioteca-gymbook.png';
 import Hero from '../components/Hero.astro';
 import ProjectList from '../components/ProjectList.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
@@ -14,7 +15,11 @@ const profiles = [
 ];
 ---
 
-<BaseLayout title="Portfolio de Javier Cabrera Linares">
+<BaseLayout
+  title="Javier Cabrera Linares · Desarrollador web"
+  description="Portfolio de Javier Cabrera Linares. Proyectos de desarrollo web, formación en DAW y trayectoria profesional."
+  socialImage={{ src: portfolioCover, alt: 'GymBook, proyecto destacado del portfolio de Javier Cabrera Linares' }}
+>
   <div class="isolate mx-auto max-w-content px-gutter">
     <header
       id="inicio"
@@ -41,7 +46,7 @@ const profiles = [
       </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
       <Hero githubUrl={githubUrl} linkedinUrl={linkedinUrl} />
 
       <section id="proyectos">
@@ -68,6 +73,9 @@ const profiles = [
           <div class="border-l-2 border-muted pl-4">
             <p class="font-bold">Inglés · C1 Advanced (Cambridge)</p>
           </div>
+          <p id="tecnologia-portfolio" tabindex="-1" class="scroll-mt-4 text-sm text-muted">
+            Este portfolio está construido con Astro, TypeScript y Tailwind CSS.
+          </p>
         </div>
       </section>
 

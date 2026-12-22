@@ -10,6 +10,8 @@ interface Technology {
   name: string;
   color: string;
   icon?: string;
+  keyLabel?: string;
+  fallbackTarget?: string;
 }
 
 const publicIcons = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technologies/`;
@@ -28,6 +30,9 @@ const catalog: Technology[] = [
   { id: 'docker', name: 'Docker', color: '#2496ed' },
   { id: 'git', name: 'Git', color: '#f03c2e', icon: `${publicIcons}git.svg` },
   { id: 'wordpress', name: 'WordPress', color: '#21759b', icon: `${publicIcons}wordpress.svg` },
+  { id: 'react', name: 'React', color: '#149eca' },
+  { id: 'typescript', name: 'TypeScript', color: '#3178c6', keyLabel: 'TS' },
+  { id: 'astro', name: 'Astro', color: '#f54b8a', fallbackTarget: 'tecnologia-portfolio' },
 ];
 
 export const technologies = catalog.map((technology) => {
@@ -39,7 +44,7 @@ export const technologies = catalog.map((technology) => {
 
   const target = projectIds.length > 1
     ? `proyectos-${technology.id}`
-    : (projectIds[0] ?? dawEntryId);
+    : (projectIds[0] ?? technology.fallbackTarget ?? dawEntryId);
 
   return { ...technology, target, projectIds };
 });
