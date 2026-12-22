@@ -114,7 +114,7 @@ Las portadas conservan sus colores originales y son la fuente principal de color
 
 Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
 
-Para Cine, R&M Wiki y Frontend Gallery queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. Las fichas se completarán a medida que se revisen las entregas originales.
+Para Cine y Frontend Gallery queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. Las fichas se completarán a medida que se revisen las entregas originales.
 
 ### 5.1. GymBook — destacado
 
@@ -144,10 +144,11 @@ Caso de estudio de Java, POO, UML, pruebas unitarias, modelado relacional, SQL y
 
 ### 5.4. R&M Wiki
 
-Muestra de los primeros conocimientos de maquetación y JavaScript: consumo de API de personajes, solicitudes HTTP, JSON, asincronía, renderizado dinámico, parámetros y favoritos.
+La edición modernizada amplía la entrega académica con un catálogo y fichas individuales conectados a The Rick and Morty API. Usa HTML, CSS y módulos de JavaScript para consultar la API REST.
 
-- Destacar el consumo de API como valor diferencial. No repetir REST Countries solo para enseñar otra consulta a API.
-- Verificar licencias y condiciones de recursos de terceros (nombre, personajes, imágenes y API) antes de publicar. Si no procede, documentar el aprendizaje o sustituir recursos por una demostración original.
+- El catálogo permite buscar por nombre o ID, combinar los filtros de estado y especie y paginar. La consulta se conserva en la URL y los favoritos persisten en `localStorage`.
+- La portada reutiliza la captura de escritorio del catálogo. La página de proyecto muestra el catálogo completo y la ficha de Rick Sanchez. Incluye los enlaces a la demo pública en GitHub Pages y al repositorio.
+- El proyecto se presenta como no oficial y atribuye los datos y retratos a [The Rick and Morty API](https://rickandmortyapi.com/).
 
 ### 5.5. Frontend Gallery
 

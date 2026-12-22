@@ -5,6 +5,8 @@ import gymbookRoutine from '../assets/projects/gymbook/detalle.png';
 import littlefarmDesktop from '../assets/projects/littlefarm/littlefarm-escritorio.png';
 import littlefarmMarket from '../assets/projects/littlefarm/littlefarm-mercado.png';
 import littlefarmWolf from '../assets/projects/littlefarm/littlefarm-lobo.png';
+import rmWikiCatalog from '../assets/projects/rm-wiki/catalogo-escritorio.png';
+import rmWikiCharacter from '../assets/projects/rm-wiki/ficha-escritorio.png';
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -112,15 +114,30 @@ export const projects: Project[] = [
   {
     id: 'proyecto-rm-wiki',
     title: 'R&M Wiki',
-    description: 'Wiki de personajes de Rick y Morty que obtiene sus datos de una API REST.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'REST'],
+    description: 'Catálogo de personajes de Rick y Morty que consume una API REST, con filtros combinables, paginación y favoritos persistentes en el navegador.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'API REST'],
+    cover: {
+      src: rmWikiCatalog,
+      alt: 'Catálogo de R&M Wiki en escritorio con el portal verde, los filtros y la primera fila de personajes',
+    },
+    gallery: [
+      {
+        src: rmWikiCharacter,
+        alt: 'Ficha de Rick Sanchez con su retrato, origen, última ubicación y botón para añadirlo a favoritos',
+      },
+    ],
+    context: 'La versión modernizada parte de una entrega académica y conecta el recorrido completo del catálogo con la API. Es un proyecto no oficial. Los datos y los retratos proceden de The Rick and Morty API.',
     features: [
-      'Consultar el catálogo de personajes.',
-      'Guardar personajes como favoritos.',
+      'Buscar personajes por nombre o ID y combinar filtros por estado y especie.',
+      'Paginar resultados y compartir una URL que conserva la búsqueda, los filtros y la página.',
+      'Abrir una ficha individual y volver al mismo listado. Los favoritos se guardan en localStorage.',
     ],
     technicalNotes: [
       'La interfaz solicita los datos de forma asíncrona, procesa la respuesta JSON y renderiza los resultados.',
+      'Los módulos de JavaScript gestionan las consultas y los estados de carga, error y ausencia de resultados.',
     ],
+    repository: 'https://github.com/jcldotdev/rick-and-morty-wiki',
+    demo: 'https://jcldotdev.github.io/rick-and-morty-wiki/',
   },
   {
     id: 'proyecto-frontend-gallery',
