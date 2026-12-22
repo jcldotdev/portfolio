@@ -5,6 +5,8 @@ import gymbookRoutine from '../assets/projects/gymbook/detalle.png';
 import littlefarmDesktop from '../assets/projects/littlefarm/littlefarm-escritorio.png';
 import littlefarmMarket from '../assets/projects/littlefarm/littlefarm-mercado.png';
 import littlefarmWolf from '../assets/projects/littlefarm/littlefarm-lobo.png';
+import cineListings from '../assets/projects/cine/cartelera-escritorio.png';
+import cineBooking from '../assets/projects/cine/reserva-escritorio.png';
 import rmWikiCatalog from '../assets/projects/rm-wiki/catalogo-escritorio.png';
 import rmWikiCharacter from '../assets/projects/rm-wiki/ficha-escritorio.png';
 
@@ -104,12 +106,30 @@ export const projects: Project[] = [
   {
     id: 'proyecto-cine',
     title: 'Cine',
-    description: 'Caso de estudio sobre la gestión de un cine en dos entregas de DAW.',
-    technologies: ['Java', 'UML', 'SQL'],
-    technicalNotes: [
-      'La aplicación Java trabaja la programación orientada a objetos, UML y las pruebas unitarias.',
-      'La entrega de SQL es independiente y reúne el modelo relacional y las consultas estadísticas.',
+    description: 'Aplicación Java de gestión de un cine y simulación web interactiva de cartelera y reservas. Reúne Programación, Entornos de Desarrollo y Bases de Datos de 1.º de DAW.',
+    technologies: ['Java', 'Maven', 'JUnit', 'SQL', 'UML', 'HTML', 'CSS', 'JavaScript'],
+    cover: {
+      src: cineListings,
+      alt: 'Cartelera de Cine en escritorio con La ciudad de las horas destacada y tres películas con sus horarios',
+    },
+    gallery: [
+      {
+        src: cineBooking,
+        alt: 'Plano de 200 butacas con cuatro plazas reservadas y dos marcadas para liberar',
+      },
     ],
+    context: 'La versión modernizada unifica tres entregas de 1.º de DAW. Programación aportó la aplicación de consola, Entornos de Desarrollo documentó y probó el dominio, y Bases de Datos modeló la venta de entradas y las consultas de ocupación y ventas.',
+    features: [
+      'La aplicación Java permite programar proyecciones y gestionar reservas en la consola, con un plano de butacas por sesión.',
+      'La demo web permite consultar la cartelera, elegir una sesión, reservar varias butacas y liberar parte o toda la reserva. La simulación se ejecuta en el navegador y se reinicia al recargar la página.',
+    ],
+    technicalNotes: [
+      'El modelo orientado a objetos separa cine, salas, películas, proyecciones, clientes y butacas. El diagrama de clases UML y el Javadoc documentan el dominio.',
+      'El diagrama entidad-relación (E/R), el modelo relacional y los scripts SQL para MySQL forman un trabajo independiente. Java guarda las reservas en memoria y la demo simula las suyas en el navegador a partir de datos iniciales exportados desde Java.',
+      'El proyecto incluye 46 pruebas automatizadas. Maven ejecuta 39 pruebas JUnit del dominio Java y Node.js ejecuta 7 pruebas de la simulación web.',
+    ],
+    repository: 'https://github.com/jcldotdev/cine',
+    demo: 'https://jcldotdev.github.io/cine/',
   },
   {
     id: 'proyecto-rm-wiki',
