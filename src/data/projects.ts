@@ -2,6 +2,9 @@ import type { ImageMetadata } from 'astro';
 import gymbookLibrary from '../assets/projects/gymbook/biblioteca-gymbook.png';
 import gymbookCatalog from '../assets/projects/gymbook/catalogo.png';
 import gymbookRoutine from '../assets/projects/gymbook/detalle.png';
+import littlefarmDesktop from '../assets/projects/littlefarm/littlefarm-escritorio.png';
+import littlefarmMarket from '../assets/projects/littlefarm/littlefarm-mercado.png';
+import littlefarmWolf from '../assets/projects/littlefarm/littlefarm-lobo.png';
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -66,13 +69,35 @@ export const projects: Project[] = [
   },
   {
     id: 'proyecto-stem-farm',
-    title: 'STEM Farm',
-    description: 'Juego por turnos en el que gestionas los recursos y los animales de una granja y respondes a eventos aleatorios.',
-    technologies: ['JavaScript'],
-    context: 'Fue mi primer proyecto de programación con JavaScript.',
-    technicalNotes: [
-      'La versión original usa diálogos del navegador. La lógica del juego gestiona el estado de la granja entre turnos.',
+    title: 'LittleFarm',
+    description: 'Juego de gestión rural por turnos en el navegador. Cuida los animales de un cortijo andaluz, administra los recursos y compra mejoras para hacer crecer la granja.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    cover: {
+      src: littlefarmDesktop,
+      alt: 'LittleFarm en escritorio con el cortijo andaluz, los animales, los recursos y el diario de la granja',
+    },
+    gallery: [
+      {
+        src: littlefarmMarket,
+        alt: 'Mercado de LittleFarm con mejoras como el silo, los juguetes y el refugio',
+      },
+      {
+        src: littlefarmWolf,
+        alt: 'Aviso de que ha aparecido un lobo, con tiempo restante y un botón para ahuyentarlo',
+      },
     ],
+    context: 'STEM Farm fue mi primer proyecto con JavaScript y se jugaba mediante cuadros de diálogo. LittleFarm conserva el ciclo de cuidado de animales y lo lleva a una interfaz adaptable con arte pixelado, guardado local y eventos como la visita del lobo.',
+    features: [
+      'Alimentar, jugar con los animales, limpiar el establo y curar a los que enferman. Cada acción válida cierra un día.',
+      'Ganar oro y comprar mejoras permanentes en el mercado.',
+      'Ahuyentar al lobo antes de que termine la cuenta atrás.',
+    ],
+    technicalNotes: [
+      'Los módulos de JavaScript separan las reglas de los turnos, la interfaz y el guardado en localStorage.',
+      'Las pruebas automatizadas cubren las reglas, la progresión, el guardado y el reloj del lobo.',
+    ],
+    repository: 'https://github.com/jcldotdev/little-farm',
+    demo: 'https://jcldotdev.github.io/little-farm/',
   },
   {
     id: 'proyecto-cine',

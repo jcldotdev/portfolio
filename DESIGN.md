@@ -79,8 +79,8 @@ Listado inicial a validar: HTML, CSS, JavaScript, Java, PHP, SQL, Bootstrap, Tai
 
 | Tecnología | Evidencia/destino |
 | --- | --- |
-| HTML/CSS | R&M Wiki y Frontend Gallery |
-| JavaScript | STEM Farm, R&M Wiki y front original de GymBook |
+| HTML/CSS | LittleFarm, R&M Wiki y Frontend Gallery |
+| JavaScript | LittleFarm, R&M Wiki y front original de GymBook |
 | Java | GymBook y Cine |
 | Spring Boot | GymBook |
 | SQL | Cine (SQL directo) y GymBook (persistencia relacional mediante JPA) |
@@ -114,7 +114,7 @@ Las portadas conservan sus colores originales y son la fuente principal de color
 
 Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
 
-Para los demás proyectos queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. Las fichas se completarán a medida que se revisen las entregas originales.
+Para Cine, R&M Wiki y Frontend Gallery queda pendiente incorporar portadas y galerías con capturas reales, revisar su encuadre y legibilidad, y verificar los enlaces a repositorios y demos antes de añadirlos. Las fichas se completarán a medida que se revisen las entregas originales.
 
 ### 5.1. GymBook — destacado
 
@@ -126,13 +126,13 @@ Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de r
 - La tarjeta destacada usa un recorte panorámico de la captura de la biblioteca. La ficha muestra las tres vistas en capturas completas de escritorio. Astro sirve variantes WebP y conserva el color de la interfaz.
 - El enlace público lleva al código de la versión académica. La edición en la interfaz modernizada y su demo pública quedan pendientes.
 
-### 5.2. STEM Farm
+### 5.2. LittleFarm
 
-Primer proyecto de programación JavaScript. Juego de granja por turnos con gestión del estado, recursos, animales y eventos aleatorios.
+LittleFarm moderniza STEM Farm, el primer proyecto académico de programación en JavaScript. Conserva el cuidado de animales por turnos y sustituye los cuadros de diálogo por una interfaz adaptable con arte pixelado. Añade guardado local, mejoras de mercado con efectos en la partida y un encuentro con el lobo.
 
-- Priorizar lógica, funciones, estructuras, eventos, DOM y estado.
-- Transformar interacción basada en prompt/alert en una interfaz básica jugable. Refactor modular y pequeñas mejoras que aporten valor; no convertirlo en un juego complejo.
-- Integrar conceptos de otros ejercicios de JavaScript únicamente cuando encajen de manera natural y se puedan defender. No mostrar minijuegos redundantes como proyectos principales.
+- Usa HTML, CSS y módulos de JavaScript. Las reglas, la interfaz y el guardado tienen responsabilidades separadas.
+- La tarjeta usa la captura de escritorio. La ficha muestra esa misma imagen completa y las capturas del mercado y del evento del lobo.
+- Se mantiene la ruta `/proyectos/stem-farm/` para conservar los enlaces existentes. La ficha enlaza a la demo pública de GitHub Pages y al repositorio de LittleFarm.
 
 ### 5.3. Sistema de gestión de cine
 
