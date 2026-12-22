@@ -4,15 +4,18 @@ export const trajectory = [
   {
     category: 'Próxima etapa',
     title: '¿Tu empresa?',
-    description: 'Busco incorporarme a un equipo de desarrollo en el que aplicar mis conocimientos y seguir creciendo profesionalmente.',
     upcoming: true,
   },
   {
     id: dawEntryId,
     category: 'Formación en curso',
     title: 'Desarrollo de Aplicaciones Web',
-    organization: '2.º en Escuela Arte Granada · 1.º en Escuela STEM Granada',
-    description: 'En 2.º, PHP, PDO, Laravel, Bootstrap, Tailwind, WordPress, Docker y despliegue. En 1.º, Java, HTML, CSS, JavaScript, POO, SQL, Git y la API REST de GymBook con Spring Boot.',
+    organization: 'Escuela Arte Granada · Escuela STEM Granada',
+    description: 'Desarrollo frontend y backend con JavaScript, Java, Spring Boot, PHP y Laravel. Bases de datos SQL, APIs REST, Git y Docker.',
+  },
+  {
+    category: 'Idiomas',
+    title: 'Inglés · Nivel C1',
   },
   {
     category: 'Experiencia laboral',

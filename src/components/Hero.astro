@@ -8,10 +8,10 @@ import TechnologyKeys from './TechnologyKeys.astro';
 
 interface Props {
   githubUrl: string;
+  linkedinUrl: string;
 }
 
-const { githubUrl } = Astro.props;
-const linkedinUrl = 'https://www.linkedin.com/in/javier-cabrera-linares-36732a428/';
+const { githubUrl, linkedinUrl } = Astro.props;
 const portraitSize = 'clamp(9.5rem, 13vw, 11rem)';
 const portraits = [
   { src: portrait, theme: 'light' },

@@ -164,16 +164,17 @@ La tarjeta usa la portada original de Frontend Gallery, con el recorte 16:9 alin
 
 ## 6. Trayectoria y contenido personal
 
-Línea vertical con tarjetas alternadas en escritorio y una columna legible en pantallas pequeñas. La primera tarjeta presenta la próxima etapa con un borde discontinuo. Las entradas de formación y empleo se ordenan de la más reciente a la más antigua, sin fechas visibles.
+Línea vertical con tarjetas alternadas en escritorio y una columna legible en pantallas pequeñas. Las tarjetas siguen el mismo orden vertical en ambos formatos, sin fechas visibles.
 
-- **Próxima etapa — ¿Tu empresa?** Busco incorporarme a un equipo de desarrollo en el que aplicar mis conocimientos y seguir creciendo profesionalmente.
-- **Desarrollo de Aplicaciones Web — formación en curso.** Una sola entrada para ambos cursos. En 2.º, Escuela Arte Granada, con PHP, PDO, Laravel, Bootstrap, Tailwind, WordPress, Docker y despliegue. En 1.º, Escuela STEM Granada, con Java, HTML, CSS, JavaScript, POO, SQL, Git y la API REST de GymBook con Spring Boot.
+- **Próxima etapa — ¿Tu empresa?** La tarjeta con borde discontinuo abre la trayectoria y muestra solo la categoría y el título.
+- **Desarrollo de Aplicaciones Web — formación en curso.** Escuela Arte Granada · Escuela STEM Granada. La descripción resume el desarrollo frontend y backend con JavaScript, Java, Spring Boot, PHP y Laravel, bases de datos SQL, APIs REST, Git y Docker.
+- **Inglés · Nivel C1.** Tarjeta independiente de idiomas.
 - **Administrativo — Centro Residencial de Mayores EntreÁlamos.** Gestión administrativa, contable y documental, facturación, procesos internos y atención al cliente.
 - **Grado en Economía — Universidad de Granada.** Formación universitaria y capacidad analítica.
 
-Sobre mí incluye la experiencia profesional previa, la formación en Economía y DAW y la formación AWS Academy Cloud Foundations. «Inglés — C1 Advanced (Cambridge)» se destaca visualmente. Mantener las afirmaciones ajustadas al CV. No presentar cursos como experiencia laboral.
+Sobre mí resume la formación en Economía y DAW y la experiencia profesional previa. «Desarrollo web» y «administrativo» se resaltan en el párrafo de experiencia. «Inglés · C1 Advanced (Cambridge)» conserva su destaque visual.
 
-El pie de página muestra «jcldotdev» como enlace a https://github.com/jcldotdev. El hero enlaza al mismo perfil de GitHub y al perfil de LinkedIn confirmado por el titular en https://www.linkedin.com/in/javier-cabrera-linares-36732a428/. No incluir teléfono ni descarga del CV.
+Contacto y el hero comparten los enlaces a GitHub y LinkedIn. El pie de página muestra «jcldotdev» como enlace a GitHub y «Volver arriba». Los créditos de los iconos se consultan desde el README y los avisos se distribuyen en `public/licenses/`.
 
 ## 7. Movimiento, accesibilidad y rendimiento
 

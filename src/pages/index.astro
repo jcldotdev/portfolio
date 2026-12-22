@@ -7,8 +7,10 @@ import Timeline from '../components/Timeline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const githubUrl = 'https://github.com/jcldotdev';
+const linkedinUrl = 'https://www.linkedin.com/in/javier-cabrera-linares-36732a428/';
 const profiles = [
   { name: 'GitHub', url: githubUrl },
+  { name: 'LinkedIn', url: linkedinUrl },
 ];
 ---
 
@@ -40,7 +42,7 @@ const profiles = [
     </header>
 
     <main>
-      <Hero githubUrl={githubUrl} />
+      <Hero githubUrl={githubUrl} linkedinUrl={linkedinUrl} />
 
       <section id="proyectos">
         <h2 id="titulo-proyectos" tabindex="-1">Proyectos</h2>
@@ -56,17 +58,15 @@ const profiles = [
         <h2>Sobre mí</h2>
         <div class="bio max-w-prose space-y-5">
           <p class="text-heading font-semibold">
-            Soy graduado en Economía por la Universidad de Granada y curso segundo de
-            Desarrollo de Aplicaciones Web en la Escuela Arte Granada.
+            Soy graduado en Economía y actualmente estoy terminando Desarrollo de Aplicaciones Web.
           </p>
           <p class="text-subtitle">
-            Antes de empezar en el desarrollo web, trabajé como administrativo en el
+            Antes de empezar en el <strong>desarrollo web</strong>, trabajé como <strong>administrativo</strong> en el
             Centro Residencial de Mayores EntreÁlamos. Allí me ocupé de la facturación,
             la gestión documental y la atención al cliente.
           </p>
           <div class="border-l-2 border-muted pl-4">
-            <p class="font-bold">Inglés — C1 Advanced (Cambridge)</p>
-            <p class="mt-1 text-subtitle">Formación en computación en la nube con AWS Academy Cloud Foundations.</p>
+            <p class="font-bold">Inglés · C1 Advanced (Cambridge)</p>
           </div>
         </div>
       </section>
@@ -89,10 +89,7 @@ const profiles = [
     </main>
 
     <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-sm">
-      <div class="flex flex-wrap items-center gap-x-4">
-        <a href={githubUrl} class="font-semibold text-muted underline">jcldotdev</a>
-        <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/licenses/technology-icons.txt`} class="text-muted underline">Créditos de iconos</a>
-      </div>
+      <a href={githubUrl} class="font-semibold text-muted underline">jcldotdev</a>
       <a class="font-semibold" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </div>

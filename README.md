@@ -30,8 +30,9 @@ actual. «Ver todos los proyectos» recupera la lista completa. Los enlaces
 siguen funcionando sin JavaScript y la lista se muestra completa en ese caso.
 
 Los SVG de Java y SQL se importan desde `src/assets/technologies/`. Los demás
-iconos locales están en `public/icons/technologies/`. Sus orígenes y licencias
-figuran en `public/licenses/technology-icons.txt`.
+iconos locales están en `public/icons/technologies/`. Los [créditos de los
+iconos](public/licenses/technology-icons.txt), incluidos los de GitHub y
+LinkedIn, se distribuyen con los [avisos de licencia](public/licenses/).
 
 ## Comprobación de la constelación
 
