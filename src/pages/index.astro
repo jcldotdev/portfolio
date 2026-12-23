@@ -9,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const githubUrl = 'https://github.com/jcldotdev';
 const linkedinUrl = 'https://www.linkedin.com/in/javier-cabrera-linares-36732a428/';
+const logo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
 const profiles = [
   { name: 'GitHub', url: githubUrl },
   { name: 'LinkedIn', url: linkedinUrl },
@@ -16,22 +17,38 @@ const profiles = [
 ---
 
 <BaseLayout
-  title="Javier Cabrera Linares · Desarrollador web"
+  title="Javier Cabrera Linares | Desarrollador web"
   description="Portfolio de Javier Cabrera Linares. Proyectos de desarrollo web, formación en DAW y trayectoria profesional."
   socialImage={{ src: portfolioCover, alt: 'GymBook, proyecto destacado del portfolio de Javier Cabrera Linares' }}
 >
   <div class="isolate mx-auto max-w-content px-gutter">
     <header
       id="inicio"
-      class="grid grid-cols-[1fr_auto] items-center gap-y-2 border-b border-line pt-4 pb-2
+      class="grid grid-cols-[1fr_auto_auto] items-center gap-x-1 gap-y-2 border-b border-line pt-4 pb-2
         md:grid-cols-[1fr_auto_auto] md:gap-x-6 md:py-5 lg:gap-x-10"
     >
-      <a href="#inicio" class="justify-self-start text-3xl font-extrabold tracking-tighter" aria-label="Javier Cabrera Linares, inicio">
-        JCL.
+      <a href="#inicio" class="grid size-11 shrink-0 place-items-center rounded-control" aria-label="Javier Cabrera Linares, inicio">
+        <span class="brand" style={{ '--brand-image': `url("${logo}")` }} aria-hidden="true"></span>
       </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="col-start-2 row-start-1 size-11 cursor-pointer place-items-center rounded-control hover:bg-surface"
+        aria-label="Menú principal"
+        aria-controls="main-nav"
+        aria-expanded="false"
+        hidden
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-open-icon" d="M4 6h16M4 12h16M4 18h16" />
+          <path class="menu-close-icon" d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
       <nav
+        id="main-nav"
         aria-label="Principal"
-        class="col-span-2 row-start-2 flex flex-wrap items-center justify-between gap-x-3 text-sm font-semibold
+        class="col-span-3 row-start-2 flex flex-wrap items-center justify-between gap-x-3 text-sm font-semibold
           max-[23rem]:grid max-[23rem]:grid-cols-2
           md:col-span-1 md:col-start-2 md:row-start-1 md:gap-x-6 lg:gap-x-10"
       >
@@ -40,46 +57,48 @@ const profiles = [
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <div class="flex items-center justify-self-end">
-        <Constellation />
+      <div class="col-start-3 row-start-1 justify-self-end">
         <ThemeSwitcher />
       </div>
     </header>
 
+    <Constellation />
+
     <main id="contenido" tabindex="-1">
       <Hero githubUrl={githubUrl} linkedinUrl={linkedinUrl} />
 
-      <section id="proyectos">
+      <section id="proyectos" tabindex="-1">
         <h2 id="titulo-proyectos" tabindex="-1">Proyectos</h2>
         <ProjectList />
       </section>
 
-      <section id="trayectoria">
+      <section id="trayectoria" tabindex="-1">
         <h2 class="mb-8">Trayectoria</h2>
         <Timeline />
       </section>
 
-      <section id="sobre-mi" class="grid gap-6 md:grid-cols-[1fr_2fr]">
+      <section id="sobre-mi" tabindex="-1" class="grid gap-6 md:grid-cols-[1fr_2fr]">
         <h2>Sobre mí</h2>
         <div class="bio max-w-prose space-y-5">
           <p class="text-heading font-semibold">
-            Soy graduado en Economía y actualmente estoy terminando Desarrollo de Aplicaciones Web.
+            Desarrollador de Aplicaciones Web y graduado en Economía.
+          </p>
+          <p class="text-subtitle">
+            Actualmente curso 2.º de Desarrollo de Aplicaciones Web (DAW). Me apasiona la tecnología y disfruto aprendiendo a convertir ideas en aplicaciones útiles.
           </p>
           <p class="text-subtitle">
             Antes de empezar en el <strong>desarrollo web</strong>, trabajé como <strong>administrativo</strong> en el
             Centro Residencial de Mayores EntreÁlamos. Allí me ocupé de la facturación,
             la gestión documental y la atención al cliente.
           </p>
+          <p class="text-subtitle">En cuanto a idiomas, cuento con la siguiente certificación:</p>
           <div class="border-l-2 border-muted pl-4">
             <p class="font-bold">Inglés · C1 Advanced (Cambridge)</p>
           </div>
-          <p id="tecnologia-portfolio" tabindex="-1" class="scroll-mt-4 text-sm text-muted">
-            Este portfolio está construido con Astro, TypeScript y Tailwind CSS.
-          </p>
         </div>
       </section>
 
-      <section id="contacto" class="grid gap-6 md:grid-cols-[1fr_2fr]">
+      <section id="contacto" tabindex="-1" class="grid gap-6 md:grid-cols-[1fr_2fr]">
         <h2>Contacto</h2>
         <ul class="flex flex-wrap gap-6 self-center">
           {profiles.map(({ name, url }) => (
@@ -103,7 +122,63 @@ const profiles = [
   </div>
 </BaseLayout>
 
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#main-nav');
+  const desktop = matchMedia('(width >= 48rem)');
+
+  if (toggle && navigation) {
+    toggle.hidden = false;
+    const setOpen = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    desktop.addEventListener('change', () => {
+      if (!desktop.matches && navigation.contains(document.activeElement)) toggle.focus();
+      setOpen(false);
+    });
+
+    for (const link of navigation.querySelectorAll('a')) {
+      link.addEventListener('click', () => {
+        if (desktop.matches) return;
+        const section = document.getElementById(link.hash.slice(1));
+        section?.focus({ preventScroll: true });
+        setOpen(false);
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || desktop.matches || !isOpen()) return;
+      event.preventDefault();
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+</script>
+
 <style>
+  .brand {
+    width: 2.25rem;
+    height: 2.75rem;
+    mask: var(--brand-image) center / contain no-repeat;
+    background: light-dark(black, white);
+  }
+
+  #menu-toggle,
+  [aria-expanded="false"] .menu-close-icon,
+  [aria-expanded="true"] .menu-open-icon {
+    display: none;
+  }
+
+  @media (width < 48rem) {
+    #menu-toggle:not([hidden]) {
+      display: grid;
+    }
+
+    #menu-toggle:not([hidden])[aria-expanded="false"] + nav {
+      display: none;
+    }
+  }
+
   header, footer, h2, #contacto a {
     text-shadow: 0 0 0.25rem var(--color-background), 0 0 0.5rem var(--color-background);
   }

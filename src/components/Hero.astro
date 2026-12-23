@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import GitHub from '../assets/github.svg';
 import LinkedIn from '../assets/linkedin.svg';
-import portrait from '../assets/technologies/avatar-tinta.png';
-import whitePortrait from '../assets/technologies/avatar-tinta-blanco.png';
+import lightPortrait from '../assets/portraits/retrato-claro.webp';
+import darkPortrait from '../assets/portraits/retrato-oscuro.webp';
 import TechnologyKeys from './TechnologyKeys.astro';
 
 interface Props {
@@ -14,8 +14,8 @@ interface Props {
 const { githubUrl, linkedinUrl } = Astro.props;
 const portraitSize = 'clamp(9.5rem, 13vw, 11rem)';
 const portraits = [
-  { src: portrait, theme: 'light' },
-  { src: whitePortrait, theme: 'dark' },
+  { src: lightPortrait, theme: 'light' },
+  { src: darkPortrait, theme: 'dark' },
 ];
 ---
 
@@ -44,7 +44,7 @@ const portraits = [
         </a>
       </div>
       <h1 class="font-bold">Javier Cabrera Linares</h1>
-      <p class="mt-2 text-heading text-foreground">Web Developer</p>
+      <p class="role mt-2 text-heading text-foreground">Web Developer</p>
     </div>
   </div>
 
@@ -112,11 +112,15 @@ const portraits = [
   }
 
   h1 {
-    font-size: clamp(2.25rem, 1.5rem + 4.65vw, 4.5rem);
+    font-size: calc(clamp(2.25rem, 1.5rem + 4.65vw, 4.5rem) * 0.9);
     letter-spacing: -0.05em;
     word-spacing: 0.045em;
     line-height: 1.04;
     text-wrap: balance;
+  }
+
+  .role {
+    font-size: calc(var(--text-heading) * 1.15);
   }
 
   @media (width >= 48rem) {
@@ -132,7 +136,7 @@ const portraits = [
     }
 
     h1 {
-      font-size: clamp(2.875rem, 5.4vw, 4.5rem);
+      font-size: calc(clamp(2.875rem, 5.4vw, 4.5rem) * 0.9);
     }
   }
 </style>

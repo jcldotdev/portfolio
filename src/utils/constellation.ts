@@ -61,7 +61,7 @@ function drawConnections(ctx: CanvasRenderingContext2D, links: Connection[], ink
     if (distance >= range) continue;
     const proximity = 1 - (distance / range) ** 2;
     const light = Math.max(start.light, end.light);
-    ctx.globalAlpha = proximity * (0.2 + light * 0.48);
+    ctx.globalAlpha = proximity * (0.2 + light * 0.58);
     ctx.beginPath();
     ctx.moveTo(start.x, start.y);
     ctx.lineTo(end.x, end.y);
@@ -72,14 +72,21 @@ function drawConnections(ctx: CanvasRenderingContext2D, links: Connection[], ink
 function drawStars(ctx: CanvasRenderingContext2D, stars: Star[], ink: string) {
   ctx.fillStyle = ink;
   for (const star of stars) {
-    ctx.globalAlpha = Math.min(1, 0.2 + star.size * 0.19 + star.light * 0.78);
+    const radius = (star.size + star.light * 1.2) * (star.light > 0 ? 1.25 : 1);
+    if (star.light > 0) {
+      ctx.globalAlpha = star.light * 0.22;
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, radius + 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = Math.min(1, 0.2 + star.size * 0.19 + star.light * 0.98);
     ctx.beginPath();
-    ctx.arc(star.x, star.y, star.size + star.light * 1.2, 0, Math.PI * 2);
+    ctx.arc(star.x, star.y, radius, 0, Math.PI * 2);
     ctx.fill();
   }
 }
 
-export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButtonElement) {
+export function mountConstellation(canvas: HTMLCanvasElement) {
   const context = canvas.getContext('2d');
   if (!context) return;
   const ctx = context;
@@ -98,10 +105,9 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
   let active: HTMLElement | null = null;
   let width = 0;
   let height = 0;
-  let ink = getComputedStyle(canvas).color;
+  let ink = '';
   const filter = document.getElementById('project-filter');
   let filterColor = filter?.dataset.filterColor ?? '';
-  let paused = false;
   let frame = 0;
   let previous = 0;
   let time = 0;
@@ -111,7 +117,7 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
     active = key;
     previewColor = key?.style.getPropertyValue('--technology-color').trim() ?? '';
     wave = null;
-    if (key && !paused && !reduced.matches) {
+    if (key && !reduced.matches && !document.hidden) {
       const bounds = key.getBoundingClientRect();
       const area = canvas.getBoundingClientRect();
       wave = {
@@ -121,12 +127,12 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
       };
     }
     // El color se pinta incluso cuando no hay bucle de movimiento.
-    paint(0);
+    updateInk();
   }
 
   function paint(dt: number) {
+    if (document.hidden) return;
     time += dt;
-    const color = previewColor || filterColor;
     const reach = Math.hypot(width, height);
     if (wave) {
       wave.age += dt;
@@ -143,8 +149,8 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
       }
     }
     ctx.clearRect(0, 0, width, height);
-    drawConnections(ctx, links, color || ink, range);
-    drawStars(ctx, stars, color || ink);
+    drawConnections(ctx, links, ink, range);
+    drawStars(ctx, stars, ink);
   }
 
   function tick(now: number) {
@@ -158,17 +164,9 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
 
   function syncMotion() {
     cancelAnimationFrame(frame);
-    button.hidden = false;
-    button.disabled = reduced.matches;
-    button.toggleAttribute('data-paused', paused || reduced.matches);
-    const action = paused ? 'Reanudar' : 'Pausar';
-    button.title = reduced.matches
-      ? 'Constelación estática por la preferencia de movimiento reducido'
-      : `${action} el movimiento de la constelación`;
-    button.setAttribute('aria-label', button.title);
+    wave = null;
     if (document.hidden) return;
-    if (paused || reduced.matches) {
-      wave = null;
+    if (reduced.matches) {
       paint(0);
       return;
     }
@@ -191,14 +189,17 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
     canvas.dataset.ready = '';
   }
 
-  function updateTheme() {
-    ink = getComputedStyle(canvas).color;
+  function updateInk() {
+    const color = previewColor || filterColor;
+    const dark = (document.documentElement.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light')) === 'dark';
+    const contrast = dark ? 'white 16%' : 'black 36%';
+    ink = color ? `color-mix(in srgb, ${color}, ${contrast})` : getComputedStyle(canvas).color;
     paint(0);
   }
 
   function updateFilter() {
     filterColor = filter?.dataset.filterColor ?? '';
-    paint(0);
+    updateInk();
   }
 
   for (const key of document.querySelectorAll<HTMLElement>('[data-technology]')) {
@@ -222,19 +223,16 @@ export function mountConstellation(canvas: HTMLCanvasElement, button: HTMLButton
     }, options);
   }
 
-  button.addEventListener('click', () => {
-    paused = !paused;
-    syncMotion();
-  }, options);
   reduced.addEventListener('change', syncMotion, options);
   document.addEventListener('visibilitychange', syncMotion, options);
-  systemTheme.addEventListener('change', updateTheme, options);
-  const theme = new MutationObserver(updateTheme);
+  systemTheme.addEventListener('change', updateInk, options);
+  const theme = new MutationObserver(updateInk);
   theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
   const filterChanges = new MutationObserver(updateFilter);
   if (filter) filterChanges.observe(filter, { attributeFilter: ['data-filter-color'] });
   const size = new ResizeObserver(resize);
   size.observe(canvas);
+  updateInk();
   syncMotion();
 
   return () => {

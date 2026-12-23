@@ -80,9 +80,8 @@ El catálogo está en `src/data/technologies.ts`. Los destinos se obtienen de
 `src/data/projects.ts`. El campo `relatedTechnologies` permite registrar
 evidencias complementarias, como SQL a través de JPA en GymBook.
 
-React y TypeScript llevan a GymBook. Astro lleva a la nota técnica del
-propio portfolio. Las teclas sin un proyecto asociado tienen como destino
-la formación en DAW.
+Las teclas sin un proyecto asociado tienen como destino la formación en DAW.
+React y TypeScript figuran entre las tecnologías de GymBook.
 
 Cada tecla usa un enlace interno y emite el evento `technology-select` con
 el identificador en `detail.id`. El fragmento de la URL activa el filtro de
@@ -102,12 +101,12 @@ Repite estas comprobaciones en la portada con `npm run dev` y después con
 
 1. Compara dos capturas de la misma zona con tres segundos de diferencia,
    sin recargar. Comprueba el desplazamiento de las estrellas y de sus líneas.
-2. Usa la pausa junto al botón de tema. Las posiciones deben quedar fijas,
-   pero el cursor y la tecla Tab deben seguir cambiando el color del fondo.
+2. Activa la preferencia de movimiento reducido. Las posiciones deben quedar
+   fijas y el cursor y la tecla Tab deben seguir cambiando el color del fondo.
 3. Activa HTML, recorre las secciones y vuelve a Proyectos. El fondo debe
    conservar el color de HTML hasta pulsar «Ver todos los proyectos».
-4. Comprueba ambos temas y la preferencia del sistema. Con movimiento
-   reducido, el botón de pausa queda deshabilitado y el color sigue activo.
+4. Comprueba ambos temas y la preferencia del sistema. Al ocultar la pestaña,
+   la animación se suspende hasta que vuelva a ser visible.
 
 ## Fichas de proyectos
 

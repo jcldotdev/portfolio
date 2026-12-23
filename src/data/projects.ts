@@ -78,24 +78,24 @@ export const projects: Project[] = [
   },
   {
     id: 'proyecto-stem-farm',
-    title: 'LittleFarm',
-    description: 'Juego de gestión rural por turnos en el navegador. Cuida los animales de un cortijo andaluz, administra los recursos y compra mejoras para hacer crecer la granja.',
+    title: 'Little Farm',
+    description: 'Juego de gestión rural por turnos en el navegador. Cuida los animales, administra los recursos y compra mejoras para hacer crecer tu granja.',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     cover: {
       src: littlefarmDesktop,
-      alt: 'LittleFarm en escritorio con el cortijo andaluz, los animales, los recursos y el diario de la granja',
+      alt: 'Little Farm en escritorio con el cortijo andaluz, los animales, los recursos y el diario de la granja',
     },
     gallery: [
       {
         src: littlefarmMarket,
-        alt: 'Mercado de LittleFarm con mejoras como el silo, los juguetes y el refugio',
+        alt: 'Mercado de Little Farm con mejoras como el silo, los juguetes y el refugio',
       },
       {
         src: littlefarmWolf,
         alt: 'Aviso de que ha aparecido un lobo, con tiempo restante y un botón para ahuyentarlo',
       },
     ],
-    context: 'STEM Farm fue mi primer proyecto con JavaScript y se jugaba mediante cuadros de diálogo. LittleFarm conserva el ciclo de cuidado de animales y lo lleva a una interfaz adaptable con arte pixelado, guardado local y eventos como la visita del lobo.',
+    context: 'STEM Farm fue mi primer proyecto con JavaScript y se jugaba mediante cuadros de diálogo. Little Farm conserva el ciclo de cuidado de animales y lo lleva a una interfaz adaptable con arte pixelado, guardado local y eventos como la visita del lobo.',
     features: [
       'Alimentar, jugar con los animales, limpiar el establo y curar a los que enferman. Cada acción válida cierra un día.',
       'Ganar oro y comprar mejoras permanentes en el mercado.',
@@ -110,12 +110,12 @@ export const projects: Project[] = [
   },
   {
     id: 'proyecto-cine',
-    title: 'Cine',
-    description: 'Aplicación Java de gestión de un cine y simulación web interactiva de cartelera y reservas. Reúne Programación, Entornos de Desarrollo y Bases de Datos de 1.º de DAW.',
+    title: 'Kino',
+    description: 'Aplicación Java de gestión de un cine y simulación web interactiva de cartelera y reservas.',
     technologies: ['Java', 'Maven', 'JUnit', 'SQL', 'UML', 'HTML', 'CSS', 'JavaScript'],
     cover: {
       src: cineListings,
-      alt: 'Cartelera de Cine en escritorio con La ciudad de las horas destacada y tres películas con sus horarios',
+      alt: 'Cartelera de Kino en escritorio con La ciudad de las horas destacada y tres películas con sus horarios',
     },
     gallery: [
       {
@@ -167,7 +167,7 @@ export const projects: Project[] = [
   {
     id: 'proyecto-frontend-gallery',
     title: 'Frontend Gallery',
-    description: 'Colección de siete maquetaciones responsive que muestra mi evolución con CSS nativo, CSS Grid, Bootstrap y Tailwind CSS.',
+    description: 'Colección de maquetaciones responsive que muestra mis conocimientos con CSS nativo, CSS Grid, Bootstrap y Tailwind CSS.',
     technologies: ['HTML', 'CSS', 'CSS Grid', 'Bootstrap', 'Tailwind CSS'],
     relatedTechnologies: ['JavaScript'],
     cover: {

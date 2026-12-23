@@ -17,7 +17,7 @@ Portfolio profesional de Javier Cabrera Linares, estudiante de 2.º de Desarroll
 
 Orden de la página principal:
 
-1. Header discreto con navegación por secciones, control de la constelación y selector de tema.
+1. Header discreto con el monograma JCL, navegación por secciones y selector de tema.
 2. Hero con retrato circular, perfiles profesionales, nombre y subtítulo. Teclas de tecnologías debajo.
 3. Proyectos: portada de GymBook a ancho completo con título, descripción y tecnologías debajo. El resto en parejas cuando hay espacio.
 4. Trayectoria: próxima etapa profesional, formación y experiencia reales, sin mostrar fechas.
@@ -44,7 +44,8 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato y lo
 | Texto secundario | #52525B | #A3A3A3 |
 
 - Centralizar tokens semánticos; evitar colores duplicados o estilos inconsistentes.
-- En escritorio, la navegación se alinea a la derecha junto a los controles de pausa y tema. En móvil conserva su segunda fila. El botón de tema no tiene borde permanente. Ambos controles miden 44 × 44 px y conservan el foco visible. La luna indica que cambia a oscuro y el sol que cambia a claro. La etiqueta accesible describe la próxima acción.
+- En escritorio, la navegación se alinea a la derecha junto al selector de tema. En móvil se abre con un botón de 44 × 44 px y se cierra al elegir una sección o pulsar Escape. El selector de tema permanece visible, mide 44 × 44 px y conserva el foco visible sin borde permanente. La luna indica que cambia a oscuro y el sol que cambia a claro. La etiqueta accesible describe la próxima acción.
+- El monograma JCL se vectoriza a partir del PNG aportado y conserva las formas y separaciones de las letras al retirar el punto. La cabecera usa el mismo SVG que el favicon como máscara negra en claro y blanca en oscuro. El favicon sigue el tema del navegador.
 - En la primera visita se aplica la preferencia del sistema y se siguen sus cambios hasta la primera pulsación. El botón alterna entre claro y oscuro y guarda cada elección en `localStorage`.
 - Las elecciones antiguas de claro y oscuro siguen siendo válidas. El valor antiguo `system`, la ausencia de valor y los valores desconocidos siguen la preferencia del sistema. La elección guardada se aplica en la cabecera del documento antes de pintar la página.
 - Verificar contraste de textos, estados de foco y controles con ambos temas y con la preferencia del sistema.
@@ -57,50 +58,48 @@ Estética minimalista, tecnológica, monocromática y editorial. El retrato y lo
 
 ## 4. Hero
 
-La composición definitiva es lateral y compacta. El conjunto queda centrado en el contenedor. En escritorio, el retrato frontal se sitúa a la izquierda y mide aproximadamente entre 150 y 180 px de alto. A su derecha se muestran los enlaces de perfil con iconos locales y etiquetas accesibles, el nombre completo en Manrope y «Web Developer» en el mismo color que el nombre. Las 16 teclas forman una fila a partir de 80 rem, dos filas de ocho desde 40 rem y cuatro filas de hasta cuatro en pantallas más estrechas.
+La composición definitiva es lateral y compacta. El conjunto queda centrado en el contenedor. En escritorio, el retrato frontal se sitúa a la izquierda y mide aproximadamente entre 150 y 180 px de alto. A su derecha se muestran los enlaces de perfil con iconos locales y etiquetas accesibles, el nombre completo en Manrope y «Web Developer» en el mismo color que el nombre. El nombre se reduce un 10 % y «Web Developer» aumenta un 15 %. Las 13 teclas forman una fila a partir de 72 rem, dos filas de siete y seis desde 40 rem y filas centradas de hasta cinco en pantallas más estrechas.
 
 Por debajo de 48 rem la presentación se apila y centra, con el retrato encima de los perfiles. Las teclas se reparten en filas centradas según el espacio disponible. La comparación de composiciones queda cerrada.
 
 ### 4.1. Retrato
 
-El retrato artístico de tinta y partículas usa `src/assets/technologies/avatar-tinta.png` con fondo antracita en el tema claro y `src/assets/technologies/avatar-tinta-blanco.png` con fondo blanco en el oscuro. Las dos imágenes se muestran con sus colores originales según el tema seleccionado o la preferencia del sistema. Comparten posición, tamaño de 152 a 176 px de diámetro, recorte circular centrado y transparencia exterior. Astro genera variantes WebP de 176, 352 y 528 px para cada imagen.
+Los retratos de tinta y partículas están en `src/assets/portraits/`. El tema claro usa el retrato de fondo claro y el oscuro, el de fondo oscuro. Comparten posición, tamaño de 152 a 176 px de diámetro, recorte circular, transparencia exterior y colores originales. Las fuentes WebP miden 528 px y Astro genera variantes de 176, 352 y 528 px.
 
-El retrato permanece estático y las teclas no lo modifican. El retrato anterior, `src/assets/technologies/portrait.png`, se conserva hasta que se valide el cambio.
+El retrato permanece estático y las teclas no lo modifican.
 
 ### 4.2. Teclas de tecnologías
 
-Teclas individuales con apariencia de tecla mecánica en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Cada tecla tiene una cara y una base neutras diferenciadas, con sombra hacia abajo y a la derecha. La cara se hunde al pulsarla sin afectar a la distribución y el movimiento se desactiva con la preferencia de movimiento reducido. Al pasar el cursor o enfocar con el teclado se muestra el nombre justo encima de su tecla, sin desplazar el contenido. El color de la tecnología resalta la tecla en ambos temas. El foco conserva un contorno visible. Sin sonido por defecto.
+Teclas individuales con apariencia de tecla mecánica en la parte inferior del hero. Se distribuyen en una fila en escritorio cuando hay espacio y en varias filas centradas en móvil. Cada tecla tiene una cara y una base neutras diferenciadas, con laterales simétricos, un bisel superior de 2 px y un relieve más pronunciado hacia abajo. La cara se hunde al pulsarla sin afectar a la distribución y el movimiento se desactiva con la preferencia de movimiento reducido. Al pasar el cursor o enfocar con el teclado se muestra el nombre justo encima de su tecla, sin desplazar el contenido. El color de la tecnología tiñe la cara, el bisel y el borde inferior tanto con el cursor como con el foco de teclado. El foco conserva un contorno visible. Sin sonido por defecto.
 
-Los iconos se sirven localmente y su tamaño visual se equilibra respetando sus proporciones. Java se identifica con Duke y SQL con un icono genérico de base de datos. Spring Boot, Docker, React, TypeScript y Astro se identifican con texto. El nombre accesible de la tecla «TS» es TypeScript. Los créditos y las licencias se documentan en `public/licenses/technology-icons.txt`.
+Los iconos se sirven localmente y su tamaño visual se equilibra respetando sus proporciones. Java se identifica con Duke y SQL con un icono genérico de base de datos. Spring Boot y Docker usan pictogramas locales propios con una hoja y una ballena, respectivamente. Sus nombres se conservan como etiquetas accesibles. React y TypeScript siguen en la ficha de GymBook. Los créditos y las licencias se documentan en `public/licenses/technology-icons.txt`.
 
 Cada tecla sirve de acceso directo a trabajos o formación relacionados; no es solo decoración. La persona puede continuar haciendo scroll y ver GymBook sin utilizar las teclas.
 
 | Tecnología | Evidencia/destino |
 | --- | --- |
-| HTML/CSS | LittleFarm, simulación web de Cine, R&M Wiki, Frontend Gallery y el frontend original de GymBook |
-| JavaScript | LittleFarm, simulación web de Cine, R&M Wiki, interacciones de Frontend Gallery y el frontend original de GymBook |
-| React/TypeScript | Frontend modernizado de GymBook |
-| Astro | Nota técnica del propio portfolio en «Sobre mí» |
-| Java | GymBook y Cine |
+| HTML/CSS | Little Farm, simulación web de Kino, R&M Wiki, Frontend Gallery y el frontend original de GymBook |
+| JavaScript | Little Farm, simulación web de Kino, R&M Wiki, interacciones de Frontend Gallery y el frontend original de GymBook |
+| Java | GymBook y Kino |
 | Spring Boot | GymBook |
-| SQL | Cine (SQL directo) y GymBook (persistencia relacional mediante JPA) |
+| SQL | Kino (SQL directo) y GymBook (persistencia relacional mediante JPA) |
 | Bootstrap | Frontend Gallery |
 | Tailwind | Frontend Gallery y el frontend modernizado de GymBook |
 | PHP/Laravel | Trayectoria y formación de 2.º; proyecto final cuando exista |
 | WordPress | Formación de 2.º; sin aplicación independiente |
 | Docker/Git | Trayectoria y evidencias reales de despliegue/control de versiones cuando estén disponibles |
 
-Una tecla lleva a su evidencia o filtra la sección de proyectos por tecnología si hay varios trabajos relacionados. En la vista filtrada, «Ver todos los proyectos» recupera la lista completa. Las tecnologías sin proyecto asociado llevan a la entrada de DAW, con la excepción de Astro, que remite al propio portfolio. Cada tecla tiene nombre accesible y se activa con teclado o con un toque.
+Una tecla lleva a su evidencia o filtra la sección de proyectos por tecnología si hay varios trabajos relacionados. En la vista filtrada, «Ver todos los proyectos» recupera la lista completa. Las tecnologías sin proyecto asociado llevan a la entrada de DAW. Cada tecla tiene nombre accesible y se activa con teclado o con un toque.
 
 ### 4.3. Constelación global de la página principal
 
 `Constellation.astro` contiene un único Canvas 2D decorativo, fijo al área visible del navegador y detrás de todas las secciones. El fondo no captura eventos. Las tarjetas conservan sus superficies y el fondo se atenúa bajo la presentación y el texto de «Sobre mí». La lógica de dibujo reside en `src/utils/constellation.ts`.
 
-En reposo, las estrellas y las conexiones son monocromáticas y siguen el tema. Las estrellas se desplazan lentamente y cada trazo sigue sus extremos y se atenúa con la distancia. Al pasar el cursor o enfocar una tecla con el teclado, toda la red adopta de inmediato el color del catálogo. Una onda de luz parte de la tecla si se permite el movimiento. La previsualización es independiente de `technology-select`.
+En reposo, las estrellas y las conexiones son monocromáticas y siguen el tema. Las estrellas se desplazan lentamente y cada trazo sigue sus extremos y se atenúa con la distancia. Al pasar el cursor o enfocar una tecla con el teclado, toda la red adopta el color de la tecnología, oscurecido en claro y aclarado en oscuro. Las estrellas iluminadas aumentan su radio un 25 %, ganan opacidad y reciben un halo tenue. Una onda de luz parte de la tecla si se permite el movimiento. La previsualización es independiente de `technology-select`.
 
 Al activar un filtro, la lista de proyectos comunica su color al Canvas. Se mantiene al desplazarse y al navegar entre secciones. Otra tecla puede previsualizar su color temporalmente. Al salir de ella vuelve el color del filtro. «Ver todos los proyectos» recupera la lista completa y el tono del tema. Los enlaces a un proyecto concreto o a formación no activan filtros. El texto y las superficies conservan sus colores neutros.
 
-El botón junto al selector de tema permite pausar o reanudar la constelación. Con `prefers-reduced-motion: reduce` permanece visible y deshabilitado. Tanto la pausa como el movimiento reducido detienen el desplazamiento y la onda, pero el color se repinta al cambiar de tecla, filtro o tema. Sin JavaScript o Canvas se muestran estrellas estáticas mediante CSS. Las teclas conservan sus enlaces y el foco visible.
+La constelación se anima por defecto. Con `prefers-reduced-motion: reduce` se detienen el desplazamiento y la onda. El color se repinta al cambiar de tecla, filtro o tema. Sin JavaScript o Canvas se muestran estrellas estáticas mediante CSS. Las teclas conservan sus enlaces y el foco visible.
 
 La densidad se calcula por el área visible, aproximadamente una estrella por cada 3300 px², con un máximo de 420 estrellas y 420 conexiones. La escala de dibujo se limita a 2. Un solo bucle de `requestAnimationFrame` apunta a 30 fotogramas por segundo y se detiene al ocultar la pestaña. Salir del hero no interrumpe el movimiento.
 
@@ -110,7 +109,7 @@ El orden normal de lectura prioriza GymBook sobre los demás. No inflar el núme
 
 Todas las tarjetas tendrán obligatoriamente una portada visual en la versión definitiva. La portada va encima del nombre, la descripción, las tecnologías y el enlace al detalle, integrada en el borde y las esquinas de la tarjeta. GymBook ocupa todo el ancho y usa un marco panorámico de 21:9 con un máximo de 25 rem de alto. Las demás tarjetas usan un marco de 16:9 y se disponen en dos columnas a partir de 64 rem y en una por debajo.
 
-Las portadas conservan sus colores originales y son la fuente principal de color de la sección. Durante el desarrollo, cada tarjeta que aún carezca de imagen mantiene su marco con el rótulo «Captura pendiente». Las superficies opacas mantienen el texto legible sobre la constelación en ambos temas. Al pasar por el enlace se refuerza el borde y se desplaza ligeramente la flecha. Con movimiento reducido se conserva el cambio de borde sin transición.
+Las portadas conservan sus colores originales y son la fuente principal de color de la sección. Durante el desarrollo, cada tarjeta que aún carezca de imagen mantiene su marco con el rótulo «Captura pendiente». Las superficies opacas mantienen el texto legible sobre la constelación en ambos temas. Los bordes de las tarjetas se distinguen algo más en ambos temas. Al pasar por el enlace se refuerza el borde y se desplaza ligeramente la flecha. Con movimiento reducido se conserva el cambio de borde sin transición.
 
 Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
 
@@ -124,22 +123,22 @@ Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de r
 - La tarjeta destacada usa un recorte panorámico de la captura de la biblioteca. La ficha muestra las tres vistas en capturas completas de escritorio. Astro sirve variantes WebP y conserva el color de la interfaz.
 - El repositorio público incluye el código académico y el frontend modernizado. La edición en la interfaz modernizada y su demo pública quedan pendientes.
 
-### 5.2. LittleFarm
+### 5.2. Little Farm
 
-LittleFarm moderniza STEM Farm, el primer proyecto académico de programación en JavaScript. Conserva el cuidado de animales por turnos y sustituye los cuadros de diálogo por una interfaz adaptable con arte pixelado. Añade guardado local, mejoras de mercado con efectos en la partida y un encuentro con el lobo.
+Little Farm moderniza STEM Farm, el primer proyecto académico de programación en JavaScript. Conserva el cuidado de animales por turnos y sustituye los cuadros de diálogo por una interfaz adaptable con arte pixelado. Añade guardado local, mejoras de mercado con efectos en la partida y un encuentro con el lobo.
 
 - Usa HTML, CSS y módulos de JavaScript. Las reglas, la interfaz y el guardado tienen responsabilidades separadas.
 - La tarjeta usa la captura de escritorio. La ficha muestra esa misma imagen completa y las capturas del mercado y del evento del lobo.
-- Se mantiene la ruta `/proyectos/stem-farm/` para conservar los enlaces existentes. La ficha enlaza a la demo pública de GitHub Pages y al repositorio de LittleFarm.
+- Se mantiene la ruta `/proyectos/stem-farm/` para conservar los enlaces existentes. La ficha enlaza a la demo pública de GitHub Pages y al repositorio de Little Farm.
 
-### 5.3. Cine
+### 5.3. Kino
 
 La versión modernizada unifica las entregas de Programación, Entornos de Desarrollo y Bases de Datos de 1.º de DAW en un proyecto de cartelera, proyecciones y reservas.
 
 - La aplicación de consola en Java gestiona proyecciones y reservas en memoria. El modelo orientado a objetos se documenta con un diagrama de clases UML y Javadoc. El trabajo de Bases de Datos reúne el diagrama E/R, el modelo relacional y los scripts SQL para MySQL, que se ejecutan de forma independiente.
 - La demo web en HTML, CSS y JavaScript permite consultar la cartelera y simular reservas múltiples y su liberación. Parte de datos iniciales exportados desde Java y mantiene su propio estado en el navegador hasta que se recarga la página.
 - El proyecto incluye 46 pruebas automatizadas, repartidas entre 39 pruebas JUnit del dominio Java ejecutadas con Maven y 7 de la simulación web ejecutadas con Node.js.
-- La tarjeta usa la captura real de la cartelera con el encuadre 16:9 de la cuadrícula. La ficha muestra la cartelera completa y la captura de la reserva múltiple, con enlaces a la demo pública en GitHub Pages y al repositorio de Cine.
+- La tarjeta usa la captura real de la cartelera con el encuadre 16:9 de la cuadrícula. La ficha muestra la cartelera completa y la captura de la reserva múltiple, con enlaces a la demo pública en GitHub Pages y al repositorio original. La ruta `/proyectos/cine/` se conserva.
 
 ### 5.4. R&M Wiki
 
@@ -159,7 +158,7 @@ La tarjeta usa la portada original de Frontend Gallery, con el recorte 16:9 alin
 
 - Proyecto final de 2.º DAW en PHP: segundo proyecto destacado cuando esté terminado. Hasta entonces, mostrar los conocimientos de PHP, PDO y Laravel en la trayectoria, no inventar una aplicación o demo.
 - WordPress solo como conocimiento adquirido.
-- Trofeo Rector en reserva como evidencia de modelado relacional; no proyecto independiente (solapa con Cine/GymBook).
+- Trofeo Rector en reserva como evidencia de modelado relacional; no proyecto independiente (solapa con Kino/GymBook).
 - No incluir trabajos del profesor como propios (STEMairlines es ejemplo docente). No incluir ejercicios redundantes sin valor diferencial.
 
 ## 6. Trayectoria y contenido personal
@@ -213,9 +212,7 @@ Antes de publicar se deben sustituir espacios reservados y verificar que proyect
 
 ## 10. Mejoras visuales pendientes
 
-- El favicon usa una versión compacta de la marca JCL. Queda pendiente desarrollar el logotipo personal definitivo.
 - Diferenciar sutilmente las secciones.
 - Incorporar animaciones de entrada durante el scroll.
 - Realizar una revisión estética global cuando estén incorporados los proyectos reales.
-- Aumentar ligeramente la sombra lateral derecha de las teclas.
-- Revisar alternativas gráficas para Spring Boot y Docker.
+- Incorporar los logotipos oficiales de Spring Boot y Docker cuando se cuente con autorización para su uso.

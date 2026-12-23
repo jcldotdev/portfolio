@@ -58,10 +58,10 @@ https://commons.wikimedia.org/wiki/File:WordPress_blue_logo.svg
 https://wordpressfoundation.org/trademark-policy/
 Texto de la licencia en GPL-2.0.txt.
 
-Spring Boot se identifica por su nombre. Broadcom reserva el uso de los logotipos de Spring.
+Spring Boot se identifica por su nombre y un pictograma de hoja creado para el portfolio.
 Spring is a trademark of Broadcom Inc. and/or its subsidiaries.
 https://spring.io/trademarks/
 
-Docker se identifica por su nombre. Sus directrices requieren autorización para el logotipo.
+Docker se identifica por su nombre y un pictograma de ballena creado para el portfolio.
 Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries.
 https://www.docker.com/legal/trademark-guidelines/

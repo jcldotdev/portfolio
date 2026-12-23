@@ -16,7 +16,7 @@ const sizes = project.featured
 ---
 
 <article id={project.id} data-project-id={project.id} tabindex="-1" class:list={[
-  'card flex min-w-0 scroll-mt-4 flex-col rounded-panel border border-line bg-surface',
+  'card flex min-w-0 scroll-mt-4 flex-col rounded-panel border bg-surface',
   project.featured && 'lg:col-span-2',
 ]}>
   <div class:list={[
@@ -54,6 +54,10 @@ const sizes = project.featured
 </article>
 
 <style>
+  .card {
+    border-color: color-mix(in srgb, var(--color-line), var(--color-muted) 24%);
+  }
+
   .cover :global(img) {
     position: absolute;
     inset: 0;

@@ -9,9 +9,7 @@ interface Technology {
   id: string;
   name: string;
   color: string;
-  icon?: string;
-  keyLabel?: string;
-  fallbackTarget?: string;
+  icon: string;
 }
 
 const publicIcons = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/technologies/`;
@@ -25,14 +23,11 @@ const catalog: Technology[] = [
   { id: 'sql', name: 'SQL', color: '#4d79a5', icon: sqlIcon },
   { id: 'bootstrap', name: 'Bootstrap', color: '#7952b3', icon: `${publicIcons}bootstrap.svg` },
   { id: 'tailwind', name: 'Tailwind CSS', color: '#38bdf8', icon: `${publicIcons}tailwind.svg` },
-  { id: 'spring-boot', name: 'Spring Boot', color: '#6db33f' },
+  { id: 'spring-boot', name: 'Spring Boot', color: '#6db33f', icon: `${publicIcons}spring-boot.svg` },
   { id: 'laravel', name: 'Laravel', color: '#ff2d20', icon: `${publicIcons}laravel.svg` },
-  { id: 'docker', name: 'Docker', color: '#2496ed' },
+  { id: 'docker', name: 'Docker', color: '#2496ed', icon: `${publicIcons}docker.svg` },
   { id: 'git', name: 'Git', color: '#f03c2e', icon: `${publicIcons}git.svg` },
   { id: 'wordpress', name: 'WordPress', color: '#21759b', icon: `${publicIcons}wordpress.svg` },
-  { id: 'react', name: 'React', color: '#149eca' },
-  { id: 'typescript', name: 'TypeScript', color: '#3178c6', keyLabel: 'TS' },
-  { id: 'astro', name: 'Astro', color: '#f54b8a', fallbackTarget: 'tecnologia-portfolio' },
 ];
 
 export const technologies = catalog.map((technology) => {
@@ -44,7 +39,7 @@ export const technologies = catalog.map((technology) => {
 
   const target = projectIds.length > 1
     ? `proyectos-${technology.id}`
-    : (projectIds[0] ?? technology.fallbackTarget ?? dawEntryId);
+    : (projectIds[0] ?? dawEntryId);
 
   return { ...technology, target, projectIds };
 });
