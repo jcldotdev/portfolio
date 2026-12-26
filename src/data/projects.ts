@@ -75,6 +75,7 @@ export const projects: Project[] = [
       'La nueva interfaz realiza consultas de solo lectura y guarda los controles de la biblioteca en la URL para recuperarlos al volver del detalle.',
     ],
     repository: 'https://github.com/jcldotdev/gymbook',
+    demo: 'https://jcldotdev.github.io/gymbook/',
   },
   {
     id: 'proyecto-stem-farm',

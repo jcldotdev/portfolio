@@ -107,9 +107,9 @@ La densidad se calcula por el área visible, aproximadamente una estrella por ca
 
 El orden normal de lectura prioriza GymBook sobre los demás. No inflar el número de proyectos para completar una cuadrícula.
 
-Todas las tarjetas tendrán obligatoriamente una portada visual en la versión definitiva. La portada va encima del nombre, la descripción, las tecnologías y el enlace al detalle, integrada en el borde y las esquinas de la tarjeta. GymBook ocupa todo el ancho y usa un marco panorámico de 21:9 con un máximo de 25 rem de alto. Las demás tarjetas usan un marco de 16:9 y se disponen en dos columnas a partir de 64 rem y en una por debajo.
+Todas las tarjetas tendrán obligatoriamente una portada visual en la versión definitiva. La portada va encima del nombre, la descripción y las tecnologías, integrada en el borde y las esquinas de la tarjeta. GymBook ocupa todo el ancho y usa un marco panorámico de 21:9 con un máximo de 25 rem de alto. Las demás tarjetas usan un marco de 16:9 y se disponen en dos columnas a partir de 64 rem y en una por debajo.
 
-Las portadas conservan sus colores originales y son la fuente principal de color de la sección. Durante el desarrollo, cada tarjeta que aún carezca de imagen mantiene su marco con el rótulo «Captura pendiente». Las superficies opacas mantienen el texto legible sobre la constelación en ambos temas. Los bordes de las tarjetas se distinguen algo más en ambos temas. Al pasar por el enlace se refuerza el borde y se desplaza ligeramente la flecha. Con movimiento reducido se conserva el cambio de borde sin transición.
+Las portadas conservan sus colores originales y son la fuente principal de color de la sección. Durante el desarrollo, cada tarjeta que aún carezca de imagen mantiene su marco con el rótulo «Captura pendiente». Las superficies opacas mantienen el texto legible sobre la constelación en ambos temas. Cada tarjeta completa es un enlace a su ficha con el nombre del proyecto como etiqueta accesible. Al pasar el cursor se refuerza el borde, aparece una sombra suave, la tarjeta se eleva 2 px y la portada se amplía un 2 %. Con movimiento reducido se conservan el borde y la sombra sin transición. El foco de teclado tiene un contorno visible.
 
 Astro genera las cinco fichas en `/proyectos/<slug>/` desde el catálogo de `src/data/projects.ts`. El detalle reutiliza el resumen, las tecnologías y la portada. Las secciones de contexto, funcionalidades y decisiones, la galería y los enlaces externos aparecen al añadir los datos correspondientes. El regreso lleva a la tarjeta de origen y utiliza la ruta base del sitio. El selector de tema es el mismo que usa la portada.
 
@@ -121,7 +121,7 @@ Proyecto final de 1.º DAW. Aplicación full stack para consulta y gestión de r
 - Documentación original: README, UML/JavaDoc y resultados históricos de pruebas; revisar y ejecutar pruebas de la versión final antes de publicar cifras.
 - Primera modernización: frontend en React, TypeScript, Vite y Tailwind CSS que reutiliza la API REST de Java y Spring Boot. La interfaz nueva ofrece consultas de solo lectura en la biblioteca de rutinas, el detalle por días y el catálogo de ejercicios.
 - La tarjeta destacada usa un recorte panorámico de la captura de la biblioteca. La ficha muestra las tres vistas en capturas completas de escritorio. Astro sirve variantes WebP y conserva el color de la interfaz.
-- El repositorio público incluye el código académico y el frontend modernizado. La edición en la interfaz modernizada y su demo pública quedan pendientes.
+- El repositorio público incluye el código académico y el frontend modernizado. La ficha enlaza a la demo pública y al repositorio. La edición en la interfaz modernizada queda pendiente.
 
 ### 5.2. Little Farm
 

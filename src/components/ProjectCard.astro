@@ -15,8 +15,8 @@ const sizes = project.featured
   : '(min-width: 80rem) 37rem, (min-width: 64rem) 46vw, 94vw';
 ---
 
-<article id={project.id} data-project-id={project.id} tabindex="-1" class:list={[
-  'card flex min-w-0 scroll-mt-4 flex-col rounded-panel border bg-surface',
+<a id={project.id} data-project-id={project.id} href={href} aria-labelledby={`titulo-${project.id}`} class:list={[
+  'card flex cursor-pointer min-w-0 scroll-mt-4 flex-col rounded-panel border bg-surface',
   project.featured && 'lg:col-span-2',
 ]}>
   <div class:list={[
@@ -37,21 +37,13 @@ const sizes = project.featured
     )}
   </div>
   <div class:list={['flex flex-1 flex-col items-start gap-4 p-6 sm:p-8', project.featured && 'lg:p-10']}>
-    <h3 class:list={['font-bold tracking-tight', project.featured ? 'text-title' : 'text-2xl']}>
+    <h3 id={`titulo-${project.id}`} class:list={['font-bold tracking-tight', project.featured ? 'text-title' : 'text-2xl']}>
       {project.title}
     </h3>
     <p class="max-w-prose text-subtitle">{project.description}</p>
     <ProjectTechnologies technologies={project.technologies} />
-    <a
-      href={href}
-      class="detail mt-auto inline-flex min-h-11 items-center gap-2 rounded-control text-sm font-bold"
-    >
-      <span class="label underline decoration-muted underline-offset-4">Ver proyecto</span>
-      <span class="sr-only">: {project.title}</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
   </div>
-</article>
+</a>
 
 <style>
   .card {
@@ -78,31 +70,33 @@ const sizes = project.featured
     );
   }
 
-  .detail:focus-visible .label {
-    text-decoration-color: currentColor;
+  .card:focus-visible {
+    border-color: var(--color-muted);
+    outline-offset: 4px;
   }
 
   @media (hover: hover) {
-    .card:has(.detail:hover) {
-      border-color: var(--color-muted);
-    }
-
-    .detail:hover .label {
-      text-decoration-color: currentColor;
+    .card:hover {
+      border-color: color-mix(in srgb, var(--color-line), var(--color-muted) 50%);
+      box-shadow: 0 6px 16px light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 5%));
     }
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .card {
-      transition: border-color 180ms ease;
+      transition: translate 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
     }
 
-    .arrow {
-      transition: translate 180ms ease;
+    .cover :global(img) {
+      transition: scale 240ms ease;
     }
 
-    .detail:hover .arrow {
-      translate: 0.2rem;
+    .card:hover {
+      translate: 0 -2px;
+    }
+
+    .card:hover .cover :global(img) {
+      scale: 1.02;
     }
   }
 </style>
