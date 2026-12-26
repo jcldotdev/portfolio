@@ -7,7 +7,7 @@ import littlefarmMarket from '../assets/projects/littlefarm/littlefarm-mercado.p
 import littlefarmWolf from '../assets/projects/littlefarm/littlefarm-lobo.png';
 import cineListings from '../assets/projects/cine/cartelera-escritorio.png';
 import cineBooking from '../assets/projects/cine/reserva-escritorio.png';
-import rmWikiCatalog from '../assets/projects/rm-wiki/catalogo-escritorio.png';
+import rmWikiCatalog from '../assets/projects/rm-wiki/archivo-interdimensional.png';
 import rmWikiCharacter from '../assets/projects/rm-wiki/ficha-escritorio.png';
 import frontendGalleryCover from '../assets/projects/frontend-gallery/portada.webp';
 import barlovento from '../assets/projects/frontend-gallery/barlovento-tarjeta.webp';

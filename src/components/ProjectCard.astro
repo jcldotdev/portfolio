@@ -47,6 +47,7 @@ const sizes = project.featured
 
 <style>
   .card {
+    outline: 2px solid transparent;
     border-color: color-mix(in srgb, var(--color-line), var(--color-muted) 24%);
   }
 
@@ -70,33 +71,30 @@ const sizes = project.featured
     );
   }
 
+  @media (hover: hover) {
+    .card:hover {
+      outline-color: light-dark(#52525B, #BDBDBD);
+    }
+  }
+
   .card:focus-visible {
-    border-color: var(--color-muted);
+    outline-color: var(--color-foreground);
     outline-offset: 4px;
   }
 
-  @media (hover: hover) {
-    .card:hover {
-      border-color: color-mix(in srgb, var(--color-line), var(--color-muted) 50%);
-      box-shadow: 0 6px 16px light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 5%));
-    }
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .card {
-      transition: translate 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      transition: outline-color 180ms ease;
     }
 
-    .cover :global(img) {
-      transition: scale 240ms ease;
-    }
+    @media (hover: hover) {
+      .cover :global(img) {
+        transition: transform 240ms ease;
+      }
 
-    .card:hover {
-      translate: 0 -2px;
-    }
-
-    .card:hover .cover :global(img) {
-      scale: 1.02;
+      .card:hover .cover :global(img) {
+        transform: scale(1.03);
+      }
     }
   }
 </style>
